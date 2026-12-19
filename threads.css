@@ -1,16 +1,21 @@
-
-/* glowcode — compact thread templates */
+/* glowcode — thread templates */
 
 @font-face{
   font-family:parkinsans;
   src:url("https://files.jcink.net/uploads2/glowrp/Parkinsans_Regular.ttf");
 }
+
 @font-face{
   font-family:parkinsansb;
   src:url("https://files.jcink.net/uploads2/glowrp/Parkinsans_Bold.ttf");
 }
 
-/* customizable settings */
+@font-face{
+  font-family:saturnicons;
+  src:url("https://files.jcink.net/uploads/cake/fonts/saturnicons.woff");
+}
+
+/* container */
 glow-thread{
   --accent:#d98299;
   --background:#ede9eb;
@@ -36,6 +41,16 @@ glow-thread{
   box-shadow:0 4px 12px #00000008;
 }
 
+/* corner icon */
+glow-thread:after{
+  content:var(--icon,none);
+  position:absolute;
+  top:35px;
+  right:45px;
+  font:28px/1 saturnicons!important;
+  color:var(--accent);
+}
+
 /* wide sidebar */
 glow-thread[wide]{
   --sidebar:45px;
@@ -50,6 +65,7 @@ glow-gif{
   max-width:100%;
   margin-bottom:25px;
 }
+
 glow-gif:before{
   content:"";
   position:absolute;
@@ -58,6 +74,7 @@ glow-gif:before{
   transform:rotate(8deg);
   border-radius:6px;
 }
+
 glow-gif img{
   display:block;
   position:relative;
@@ -74,6 +91,7 @@ glow-reply{
   padding-left:15px;
   border-left:1px solid #d5cbd0;
 }
+
 glow-reply:before{
   content:"";
   position:absolute;
@@ -115,11 +133,13 @@ glow-tags{
   font-style:italic;
   line-height:1.6;
 }
+
 glow-tags:before{
   content:"⤷";
   position:absolute;
   left:0;
 }
+
 glow-tags t:before{
   content:"#";
   color:#e7a7b6;
@@ -131,7 +151,14 @@ glow-tags t:before{
   glow-thread{
     padding:35px 25px 30px 35px;
   }
+
   glow-thread[wide]{
     padding-left:65px;
+  }
+
+  glow-thread:after{
+    top:9px;
+    right:15px;
+    font-size:22px!important;
   }
 }
