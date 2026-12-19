@@ -3,115 +3,655 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>saturnicons. — glowcode</title>
+<title>saturnicons.</title>
 <link rel="icon" href="https://d.l3n.co/xTym2Uig.png">
+
 <style>
-@font-face{font-family:SaturnGallery;src:url('https://files.jcink.net/uploads/cake/fonts/saturnicons.woff') format('woff'),url('https://files.jcink.net/uploads/cake/fonts/saturnicons.ttf') format('truetype');font-style:normal;font-weight:400;font-display:block}
-@font-face{font-family:Parkinsans;src:url('https://files.jcink.net/uploads2/glowrp/Parkinsans_Regular.ttf');font-display:swap}
-:root{color-scheme:light;--bg:#f4eff2;--paper:#fdf9fb;--ink:#463c43;--muted:#84747e;--accent:#a86b81;--line:#e4dbe0;--soft:#ece1e7;--icon:#a86b81;--size:34px}
-*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:13px/1.6 Parkinsans,'Segoe UI',sans-serif}button,input,select{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}a{color:inherit;text-decoration:none}.shell{max-width:1390px;margin:auto;padding:43px 32px 55px}
-header{display:flex;align-items:end;justify-content:space-between;gap:15px;border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:27px}.brand{font:italic 51px/1 Georgia,serif;letter-spacing:-3px;margin:0;color:#68505f}.brand span{color:#c9899e}header p{margin:9px 0 0;color:var(--muted);font-size:12px}header a{color:var(--accent);font-size:11px}
-.layout{display:grid;grid-template-columns:205px minmax(0,1fr);gap:30px}
-aside h2{color:var(--muted);font-size:10px;font-weight:600;letter-spacing:1.6px;text-transform:uppercase;margin:5px 0 12px}
-nav{display:grid;gap:5px}nav button{display:flex;align-items:center;text-align:left;gap:9px;padding:12px 13px;border:0;border-radius:10px;background:transparent;color:#78606f}nav button:hover,nav button[aria-pressed=true]{background:var(--soft);color:#745568}nav button span{font-size:16px;width:18px}nav button b{margin-left:auto;font-size:10px;font-weight:500}
-aside .settings{border-top:1px solid var(--line);margin-top:24px;padding-top:18px;display:grid;gap:16px}aside label{display:grid;gap:5px;font-size:11px;color:var(--muted)}input[type=range]{width:100%;accent-color:var(--accent)}input[type=color]{width:100%;height:34px;padding:3px;border:1px solid var(--line);border-radius:8px;background:var(--paper)}select,input[type=search]{border:1px solid var(--line);border-radius:10px;padding:11px 13px;background:var(--paper);min-width:0}select{font-size:11px}aside small{color:var(--muted);font-size:10px}
-main{min-width:0}.heading{display:flex;align-items:end;justify-content:space-between;gap:10px;margin-bottom:16px}.heading h1{font:32px/1.15 Georgia,serif;letter-spacing:-.7px;margin:0}.heading p{margin:0;color:var(--muted);font-size:11px}
-.toolbar{display:flex;align-items:center;gap:10px;margin-bottom:17px}.search-wrap{position:relative;flex:1;min-width:0}.search-wrap input{width:100%;padding-left:34px}.search-wrap:before{content:'⌕';position:absolute;left:12px;top:7px;font-size:20px;color:var(--muted);pointer-events:none}
-.notice{padding:10px 13px;border:1px solid var(--line);border-radius:9px;font-size:11px;color:var(--muted);margin:0 0 15px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}.notice[hidden]{display:none}.notice a,.notice label{color:var(--accent);cursor:pointer;text-decoration:underline}.notice input{position:absolute;width:1px;height:1px;opacity:0}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px}
-.card{position:relative;overflow:hidden;background:var(--paper);border:1px solid var(--line);border-radius:13px;min-width:0;min-height:130px;transition:border-color .15s,background .15s;display:flex;flex-direction:column}.card:hover{border-color:#c99aaa;background:#fffafb}.icon-button{width:100%;height:100%;min-height:130px;background:none;border:0;padding:18px 8px 11px;display:grid;grid-template-rows:55px auto;align-content:center;justify-items:center;gap:8px;text-align:center}.glyph{font-family:SaturnGallery!important;font-size:var(--size);font-style:normal;font-weight:normal;line-height:1;color:var(--icon);align-self:center;visibility:hidden}.font-ready .glyph{visibility:visible}.name{font:11px/1.35 Consolas,'Courier New',monospace;color:#725c6c;overflow-wrap:anywhere;max-width:100%}.favorite{position:absolute;top:5px;right:6px;border:0;background:transparent;color:#ad98a4;font-size:16px;line-height:1;padding:5px}.favorite[aria-pressed=true]{color:#a86b81}.favorite:hover{color:#a86b81}.card.copied{background:#eadfe5;border-color:#c48da3}
-.empty{grid-column:1/-1;border:1px dashed #d7c6d0;border-radius:13px;color:var(--muted);padding:48px 20px;text-align:center}
-.toast{position:fixed;bottom:25px;left:50%;transform:translate(-50%,16px);background:#68505f;color:white;border:1px solid #806473;border-radius:10px;padding:12px 18px;font-size:12px;box-shadow:0 6px 24px #59404d22;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s;max-width:90vw;overflow-wrap:anywhere;z-index:5}.toast.show{opacity:1;transform:translate(-50%,0)}
-footer{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);font-size:10px;color:var(--muted);display:flex;justify-content:space-between;gap:10px}footer a{color:var(--accent)}
-@media(max-width:850px){.shell{padding:30px 18px}.layout{grid-template-columns:1fr;gap:20px}nav{grid-template-columns:repeat(4,minmax(0,1fr))}nav button{padding:9px 7px;gap:4px}aside .settings{display:flex;flex-wrap:wrap;align-items:end;margin-top:12px;padding-top:12px;gap:15px}aside .settings label{flex:1;min-width:100px}aside small{width:100%}}
-@media(max-width:500px){.brand{font-size:42px}header a{display:none}.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.card,.icon-button{min-height:108px}.icon-button{grid-template-rows:45px auto;padding:16px 5px 9px}.name{font-size:10px}nav{grid-template-columns:repeat(2,minmax(0,1fr))}.toolbar select{max-width:100px}}
+@font-face{
+font-family:saturnicons;
+src:url('https://files.jcink.net/uploads/cake/fonts/saturnicons.woff') format('woff');
+}
+
+@font-face{
+font-family:Parkinsans;
+src:url('https://files.jcink.net/uploads2/glowrp/Parkinsans_Regular.ttf');
+font-display:swap
+}
+
+:root{
+--bg:#f4eff2;
+--paper:#fdf9fb;
+--ink:#463c43;
+--muted:#84747e;
+--accent:#a86b81;
+--line:#e4dbe0;
+--soft:#ece1e7;
+--icon:#a86b81;
+--size:34px;
+}
+
+*{box-sizing:border-box}
+
+body{
+margin:0;
+background:var(--bg);
+color:var(--ink);
+font:13px/1.6 Parkinsans,Arial,sans-serif;
+}
+
+button,input,select{font:inherit;color:inherit}
+button,select{cursor:pointer}
+a{color:inherit;text-decoration:none}
+
+.shell{
+max-width:1390px;
+margin:auto;
+padding:43px 32px 55px;
+}
+
+header{
+display:flex;
+align-items:end;
+justify-content:space-between;
+gap:15px;
+border-bottom:1px solid var(--line);
+padding-bottom:24px;
+margin-bottom:27px;
+}
+
+.brand{
+font:italic 51px/1 Georgia,serif;
+letter-spacing:-3px;
+margin:0;
+color:#68505f;
+}
+
+.brand span{color:#c9899e}
+
+header p{
+margin:9px 0 0;
+color:var(--muted);
+font-size:12px;
+}
+
+header a{color:var(--accent);font-size:11px}
+
+.layout{
+display:grid;
+grid-template-columns:205px minmax(0,1fr);
+gap:30px;
+}
+
+aside h2{
+color:var(--muted);
+font-size:10px;
+font-weight:600;
+letter-spacing:1.6px;
+text-transform:uppercase;
+margin:5px 0 12px;
+}
+
+nav{display:grid;gap:5px}
+
+nav button{
+display:flex;
+align-items:center;
+text-align:left;
+gap:9px;
+padding:12px 13px;
+border:0;
+border-radius:10px;
+background:transparent;
+color:#78606f;
+}
+
+nav button:hover,
+nav button[aria-pressed=true]{
+background:var(--soft);
+color:#745568;
+}
+
+nav button span{font-size:16px;width:18px}
+nav button b{margin-left:auto;font-size:10px;font-weight:500}
+
+.settings{
+border-top:1px solid var(--line);
+margin-top:24px;
+padding-top:18px;
+display:grid;
+gap:16px;
+}
+
+.settings label{
+display:grid;
+gap:5px;
+font-size:11px;
+color:var(--muted);
+}
+
+input[type=range]{
+width:100%;
+accent-color:var(--accent);
+}
+
+input[type=color]{
+width:100%;
+height:34px;
+padding:3px;
+border:1px solid var(--line);
+border-radius:8px;
+background:var(--paper);
+}
+
+select,input[type=search]{
+border:1px solid var(--line);
+border-radius:10px;
+padding:11px 13px;
+background:var(--paper);
+min-width:0;
+}
+
+select{font-size:11px}
+.settings small{color:var(--muted);font-size:10px}
+main{min-width:0}
+
+.heading{
+display:flex;
+align-items:end;
+justify-content:space-between;
+gap:10px;
+margin-bottom:16px;
+}
+
+.heading h1{
+font:32px/1.15 Georgia,serif;
+letter-spacing:-.7px;
+margin:0;
+}
+
+.heading p{
+margin:0;
+color:var(--muted);
+font-size:11px;
+}
+
+.toolbar{
+display:flex;
+align-items:center;
+gap:10px;
+margin-bottom:17px;
+}
+
+#search{flex:1;width:100%}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(128px,1fr));
+gap:10px;
+}
+
+.card{
+position:relative;
+overflow:hidden;
+background:var(--paper);
+border:1px solid var(--line);
+border-radius:13px;
+min-width:0;
+min-height:145px;
+display:flex;
+flex-direction:column;
+transition:.15s;
+}
+
+.card:hover{
+border-color:#c99aaa;
+background:#fffafb;
+}
+
+.card.copied{background:#eadfe5}
+
+.icon-button{
+width:100%;
+flex:1;
+min-height:110px;
+background:none;
+border:0;
+padding:20px 8px 5px;
+display:grid;
+grid-template-rows:55px auto;
+align-content:center;
+justify-items:center;
+gap:5px;
+text-align:center;
+}
+
+.glyph{
+font-family:saturnicons!important;
+font-size:var(--size);
+font-style:normal;
+font-weight:normal;
+line-height:1;
+color:var(--icon);
+align-self:center;
+visibility:hidden;
+}
+
+.font-ready .glyph{visibility:visible}
+
+.name{
+font:11px/1.35 Consolas,monospace;
+color:#725c6c;
+overflow-wrap:anywhere;
+max-width:100%;
+}
+
+.code-button{
+align-self:center;
+border:0;
+border-radius:5px;
+background:#eee3e9;
+color:#95657a;
+font:10px Consolas,monospace;
+margin:0 6px 10px;
+padding:4px 8px;
+}
+
+.code-button:hover{background:#e2ccd8}
+
+.favorite{
+position:absolute;
+top:5px;
+right:6px;
+border:0;
+background:transparent;
+color:#ad98a4;
+font-size:16px;
+line-height:1;
+padding:5px;
+}
+
+.favorite[aria-pressed=true],
+.favorite:hover{color:var(--accent)}
+
+.empty{
+grid-column:1/-1;
+border:1px dashed #d7c6d0;
+border-radius:13px;
+color:var(--muted);
+padding:48px 20px;
+text-align:center;
+}
+
+.notice{
+padding:10px 13px;
+border:1px solid var(--line);
+border-radius:9px;
+font-size:11px;
+color:var(--muted);
+margin-bottom:15px;
+}
+
+.notice[hidden]{display:none}
+.notice a,.notice label{color:var(--accent);cursor:pointer;text-decoration:underline}
+.notice input{display:none}
+
+.toast{
+position:fixed;
+bottom:25px;
+left:50%;
+transform:translate(-50%,16px);
+background:#68505f;
+color:white;
+border-radius:10px;
+padding:12px 18px;
+font-size:12px;
+box-shadow:0 6px 24px #59404d22;
+opacity:0;
+pointer-events:none;
+transition:.15s;
+max-width:90vw;
+overflow-wrap:anywhere;
+z-index:5;
+}
+
+.toast.show{
+opacity:1;
+transform:translate(-50%,0);
+}
+
+@media(max-width:850px){
+.shell{padding:30px 18px}
+.layout{grid-template-columns:1fr;gap:20px}
+nav{grid-template-columns:repeat(4,minmax(0,1fr))}
+nav button{padding:9px 7px;gap:4px}
+.settings{display:flex;flex-wrap:wrap;align-items:end;gap:15px}
+.settings label{flex:1;min-width:100px}
+.settings small{width:100%}
+}
+
+@media(max-width:500px){
+.brand{font-size:42px}
+.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.card{min-height:125px}
+.icon-button{min-height:92px;grid-template-rows:45px auto}
+.name{font-size:10px}
+nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 </style>
 </head>
+
 <body>
 <div class="shell">
-<header><div><h1 class="brand">saturnicons<span>.</span></h1><p>the icon library · v.2.22</p></div><a href="https://dainaetos.github.io/glowcode/" target="_blank" rel="noopener">glowcode. ↗</a></header>
+
+<header>
+<div>
+<h1 class="brand">saturnicons<span>.</span></h1>
+</div>
+</header>
+
 <div class="layout">
+
 <aside>
 <h2>collection</h2>
-<nav aria-label="icon filters">
-<button data-filter="all" aria-pressed="true"><span>☷</span> all icons <b id="count-all"></b></button>
-<button data-filter="outline" aria-pressed="false"><span>◇</span> outline <b id="count-outline"></b></button>
-<button data-filter="solid" aria-pressed="false"><span>◆</span> regular <b id="count-solid"></b></button>
-<button data-filter="favorites" aria-pressed="false"><span>♡</span> favorites <b id="count-favorites"></b></button>
+
+<nav>
+<button data-filter="all" aria-pressed="true">
+<span>☷</span> all icons <b id="count-all"></b>
+</button>
+
+<button data-filter="outline" aria-pressed="false">
+<span>◇</span> outline <b id="count-outline"></b>
+</button>
+
+<button data-filter="solid" aria-pressed="false">
+<span>◆</span> regular <b id="count-solid"></b>
+</button>
+
+<button data-filter="favorites" aria-pressed="false">
+<span>♡</span> favorites <b id="count-favorites"></b>
+</button>
 </nav>
+
 <div class="settings">
-<label>icon size <input id="size" type="range" min="22" max="48" value="34" aria-label="icon size"></label>
-<label>icon colour <input id="colour" type="color" value="#a86b81"></label>
-<label>copy format<select id="format"><option value="class">class name</option><option value="html">html tag</option><option value="css">css content</option></select></label>
-<small>click any icon to copy. use the heart to save a favorite.</small>
+
+<label>icon size
+<input id="size" type="range" min="22" max="48" value="34">
+</label>
+
+<label>icon colour
+<input id="colour" type="color" value="#a86b81">
+</label>
+
+<label>copy format
+<select id="format">
+<option value="class">class name</option>
+<option value="html">html tag</option>
+<option value="raw">icon code</option>
+<option value="css">css content</option>
+</select>
+</label>
+
+
 </div>
 </aside>
+
 <main>
-<div class="heading"><h1 id="heading">all icons.</h1><p id="results"></p></div>
-<div class="toolbar"><div class="search-wrap"><input id="search" type="search" placeholder="search icons…" aria-label="search icons" autocomplete="off"></div><select id="sort" aria-label="sort icons"><option value="az">a–z</option><option value="za">z–a</option><option value="source">original order</option></select></div>
-<div class="notice" id="font-status" role="status">loading the original saturnicons font…</div>
-<div class="grid" id="grid" aria-label="icons"></div>
+
+<div class="heading">
+<h1 id="heading">all icons.</h1>
+<p id="results"></p>
+</div>
+
+<div class="toolbar">
+<input id="search" type="search" placeholder="search icons..." autocomplete="off">
+
+<select id="sort">
+<option value="az">a–z</option>
+<option value="za">z–a</option>
+<option value="source">code order</option>
+</select>
+</div>
+
+<div class="notice" id="font-status">loading icons...</div>
+
+<div class="grid" id="grid"></div>
+
 </main>
 </div>
-<footer><span>saturnicons by <a href="https://saturnthms.tumblr.com/" target="_blank" rel="noopener">saturn themes</a> · all rights reserved</span><a href="https://files.jcink.net/uploads2/glowrp/impt/saturnicons.css" target="_blank" rel="noopener">original stylesheet ↗</a></footer>
 </div>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="toast" id="toast" role="status"></div>
+
 <script>
-const icons=[["sf-acorn","e000"],["sf-acorn-o","e001"],["sf-aero-cursor","e002"],["sf-aero-cursor-o","e003"],["sf-airplane","e004"],["sf-airplane-o","e005"],["sf-alien","e006"],["sf-alien-o","e007"],["sf-ambulance","e008"],["sf-anchor","e009"],["sf-anchor-o","e00a"],["sf-angelic-rune","e00b"],["sf-angle","e00c"],["sf-angle-o","e00d"],["sf-ant","e00e"],["sf-ant-o","e00f"],["sf-apple","e010"],["sf-apple-logo","e011"],["sf-apple-o","e012"],["sf-apps","e013"],["sf-apps-o","e014"],["sf-arrow-down","e015"],["sf-arrow-left","e016"],["sf-arrow-right","e017"],["sf-arrow-up","e018"],["sf-atom-1","e019"],["sf-atom-1-o","e01a"],["sf-atom-2","e01b"],["sf-atom-2-o","e01c"],["sf-avocado","e01d"],["sf-avocado-o","e01e"],["sf-badminton","e01f"],["sf-badminton-o","e020"],["sf-balloons","e021"],["sf-balloons-o","e022"],["sf-banana","e023"],["sf-banana-o","e024"],["sf-band-aid","e025"],["sf-band-aid-o","e026"],["sf-baseball","e027"],["sf-baseball-o","e028"],["sf-basket","e029"],["sf-basket-o","e02a"],["sf-basketball","e02b"],["sf-basketball-o","e02c"],["sf-bat","e02d"],["sf-bat-o","e02e"],["sf-bathtub","e02f"],["sf-bathtub-o","e030"],["sf-batman","e031"],["sf-batman-o","e032"],["sf-beach-ball","e033"],["sf-beach-ball-o","e034"],["sf-beaker","e035"],["sf-beaker-o","e036"],["sf-bear","e037"],["sf-bear-o","e038"],["sf-beating-heart","e039"],["sf-beating-heart-o","e03a"],["sf-bee","e03b"],["sf-bee-o","e03c"],["sf-beef","e03d"],["sf-beef-o","e03e"],["sf-beehive","e03f"],["sf-beehive-o","e040"],["sf-beer","e041"],["sf-beer-o","e042"],["sf-bell","e043"],["sf-bell-o","e044"],["sf-bike","e045"],["sf-bike-o","e046"],["sf-black-widow","e047"],["sf-black-widow-o","e048"],["sf-blimp","e049"],["sf-blimp-o","e04a"],["sf-blueberry","e04b"],["sf-blueberry-o","e04c"],["sf-boat","e04d"],["sf-boat-o","e04e"],["sf-bomb-1","e04f"],["sf-bomb-1-o","e050"],["sf-bookmark","e051"],["sf-bookmark-o","e052"],["sf-bow-and-arrow","e053"],["sf-bow-and-arrow-o","e054"],["sf-bowling","e055"],["sf-bowling-o","e056"],["sf-bread","e057"],["sf-bread-o","e058"],["sf-broccoli","e059"],["sf-broccoli-o","e05a"],["sf-broken-heart","e05b"],["sf-broken-heart-o","e05c"],["sf-brush","e05d"],["sf-brush-o","e05e"],["sf-building","e05f"],["sf-building-o","e060"],["sf-bus","e061"],["sf-cactus","e062"],["sf-cactus-o","e063"],["sf-cake","e064"],["sf-cake-o","e065"],["sf-calculator","e066"],["sf-calculator-o","e067"],["sf-calendar","e068"],["sf-calendar-o","e069"],["sf-call","e06a"],["sf-call-o","e06b"],["sf-camera","e06c"],["sf-camera-o","e06d"],["sf-candy-cane","e06e"],["sf-candy-cane-o","e06f"],["sf-cannabis","e070"],["sf-cannabis-o","e071"],["sf-cappuccino","e072"],["sf-cappuccino-o","e073"],["sf-captain-america","e074"],["sf-captain-america-o","e075"],["sf-car","e076"],["sf-carrot","e077"],["sf-carrot-o","e078"],["sf-cat","e079"],["sf-cat-o","e07a"],["sf-certificate","e07b"],["sf-certificate-o","e07c"],["sf-chair-1","e07d"],["sf-chair-1-o","e07e"],["sf-chat","e07f"],["sf-chat-bubbles","e080"],["sf-chat-bubbles-o","e081"],["sf-chat-o","e082"],["sf-check","e083"],["sf-check-2","e084"],["sf-check-2-o","e085"],["sf-check-o","e086"],["sf-cheers","e087"],["sf-cheers-o","e088"],["sf-cheese","e089"],["sf-cheese-o","e08a"],["sf-cherry","e08b"],["sf-cherry-o","e08c"],["sf-chevron-down","e08d"],["sf-chevron-left","e08e"],["sf-chevron-right","e08f"],["sf-chevron-up","e090"],["sf-chicken-leg","e091"],["sf-chicken-leg-o","e092"],["sf-chocolate","e093"],["sf-chocolate-o","e094"],["sf-chronometer","e095"],["sf-chronometer-o","e096"],["sf-cigarette","e097"],["sf-cigarette-o","e098"],["sf-circle","e099"],["sf-circle-o","e09a"],["sf-clock-1","e09b"],["sf-clock-1-o","e09c"],["sf-clock-2","e09d"],["sf-clock-2-o","e09e"],["sf-clock-3","e09f"],["sf-clock-3-o","e0a0"],["sf-cloud","e0a1"],["sf-cloud-o","e0a2"],["sf-clover","e0a3"],["sf-clover-o","e0a4"],["sf-coconut","e0a5"],["sf-coconut-o","e0a6"],["sf-code","e0a7"],["sf-code-o","e0a8"],["sf-coffee-1","e0a9"],["sf-coffee-1-o","e0aa"],["sf-coffee-2","e0ab"],["sf-coffee-2-o","e0ac"],["sf-cog","e0ad"],["sf-cog-o","e0ae"],["sf-compass","e0af"],["sf-compass-o","e0b0"],["sf-concrete-mixer","e0b1"],["sf-confetti","e0b2"],["sf-confetti-2","e0b3"],["sf-confetti-2-o","e0b4"],["sf-confetti-o","e0b5"],["sf-constellation","e0b6"],["sf-constellation-o","e0b7"],["sf-cookies","e0b8"],["sf-cookies-o","e0b9"],["sf-corn","e0ba"],["sf-corn-o","e0bb"],["sf-cow","e0bc"],["sf-cow-o","e0bd"],["sf-crab","e0be"],["sf-crab-o","e0bf"],["sf-creative-commons","e0c0"],["sf-creative-commons-o","e0c1"],["sf-croissant","e0c2"],["sf-croissant-o","e0c3"],["sf-cross","e0c4"],["sf-cross-2","e0c5"],["sf-cross-2-o","e0c6"],["sf-cross-o","e0c7"],["sf-cross-round","e0c8"],["sf-cross-round-o","e0c9"],["sf-crown","e0ca"],["sf-crown-o","e0cb"],["sf-cupcake","e0cc"],["sf-cupcake-o","e0cd"],["sf-cursor","e0ce"],["sf-cursor-o","e0cf"],["sf-cutlery","e0d0"],["sf-cutlery-o","e0d1"],["sf-deadpool","e0d2"],["sf-deadpool-o","e0d3"],["sf-diamond","e0d4"],["sf-diamond-o","e0d5"],["sf-diary","e0d6"],["sf-diary-o","e0d7"],["sf-dog","e0d8"],["sf-dog-o","e0d9"],["sf-dolphin","e0da"],["sf-dolphin-o","e0db"],["sf-donut","e0dc"],["sf-donut-o","e0dd"],["sf-dragonfly","e0de"],["sf-dragonfly-o","e0df"],["sf-dropbox","e0e0"],["sf-earth","e0e1"],["sf-earth-o","e0e2"],["sf-easter-egg","e0e3"],["sf-easter-egg-o","e0e4"],["sf-edit","e0e5"],["sf-edit-o","e0e6"],["sf-eiffel-tower","e0e7"],["sf-eiffel-tower-o","e0e8"],["sf-enter","e0e9"],["sf-enter-o","e0ea"],["sf-envelope-1","e0eb"],["sf-envelope-1-o","e0ec"],["sf-envelope-2","e0ed"],["sf-envelope-2-o","e0ee"],["sf-envelope-3","e0ef"],["sf-envelope-3-o","e0f0"],["sf-exclamation-mark","e0f1"],["sf-exit","e0f2"],["sf-exit-o","e0f3"],["sf-eye","e0f4"],["sf-eye-o","e0f5"],["sf-facebook","e0f6"],["sf-factory","e0f7"],["sf-factory-o","e0f8"],["sf-feather","e0f9"],["sf-feather-o","e0fa"],["sf-film","e0fb"],["sf-film-o","e0fc"],["sf-fish-1","e0fd"],["sf-fish-1-o","e0fe"],["sf-fish-bones","e0ff"],["sf-fish-bones-o","e100"],["sf-flash","e101"],["sf-flash-o","e102"],["sf-flower-1","e103"],["sf-flower-1-o","e104"],["sf-font","e105"],["sf-football","e106"],["sf-football-o","e107"],["sf-forbidden","e108"],["sf-forbidden-o","e109"],["sf-fox","e10a"],["sf-fox-o","e10b"],["sf-fries","e10c"],["sf-fries-o","e10d"],["sf-frog","e10e"],["sf-frog-o","e10f"],["sf-gameboy","e110"],["sf-gameboy-o","e111"],["sf-gift","e112"],["sf-gift-o","e113"],["sf-globe-1","e114"],["sf-globe-1-o","e115"],["sf-google-plus","e116"],["sf-graduation-cap","e117"],["sf-graduation-cap-o","e118"],["sf-grapes","e119"],["sf-grapes-o","e11a"],["sf-graph-1","e11b"],["sf-graph-1-o","e11c"],["sf-graph-2","e11d"],["sf-graph-2-o","e11e"],["sf-graph-3","e11f"],["sf-graph-3-o","e120"],["sf-graph-4","e121"],["sf-graph-4-o","e122"],["sf-group-1","e123"],["sf-group-1-o","e124"],["sf-hairdryer","e125"],["sf-hairdryer-o","e126"],["sf-hamburger","e127"],["sf-hamburger-o","e128"],["sf-heart","e129"],["sf-heart-2","e12a"],["sf-heart-2-o","e12b"],["sf-heart-o","e12c"],["sf-helicopter","e12d"],["sf-helicopter-o","e12e"],["sf-helm","e12f"],["sf-helm-o","e130"],["sf-home","e131"],["sf-home-o","e132"],["sf-hook","e133"],["sf-hook-o","e134"],["sf-hot-air-balloon","e135"],["sf-hot-air-balloon-o","e136"],["sf-hotdog","e137"],["sf-hotdog-o","e138"],["sf-ice-cream","e139"],["sf-ice-cream-o","e13a"],["sf-ice-skating","e13b"],["sf-ice-skating-o","e13c"],["sf-instagram","e13d"],["sf-iron","e13e"],["sf-iron-man","e13f"],["sf-iron-man-o","e140"],["sf-iron-o","e141"],["sf-jackolantern","e142"],["sf-jackolantern-o","e143"],["sf-jellyfish","e144"],["sf-jellyfish-o","e145"],["sf-juice","e146"],["sf-juice-o","e147"],["sf-jupiter","e148"],["sf-jupiter-o","e149"],["sf-kite","e14a"],["sf-kite-o","e14b"],["sf-knife","e14c"],["sf-knife-o","e14d"],["sf-ladybug","e14e"],["sf-ladybug-o","e14f"],["sf-leaf-1","e150"],["sf-leaf-1-o","e151"],["sf-leaf-2","e152"],["sf-leaf-2-o","e153"],["sf-liberty","e154"],["sf-liberty-o","e155"],["sf-lightbulb","e156"],["sf-lightbulb-o","e157"],["sf-link-1","e158"],["sf-link-1-o","e159"],["sf-link-2","e15a"],["sf-link-2-o","e15b"],["sf-linkedin","e15c"],["sf-lion","e15d"],["sf-lion-o","e15e"],["sf-list","e15f"],["sf-list-o","e160"],["sf-location","e161"],["sf-location-o","e162"],["sf-lock","e163"],["sf-lock-o","e164"],["sf-lollipop","e165"],["sf-lollipop-o","e166"],["sf-magic-wand","e167"],["sf-magic-wand-o","e168"],["sf-magnet","e169"],["sf-magnet-o","e16a"],["sf-martini","e16b"],["sf-martini-o","e16c"],["sf-megaphone-1","e16d"],["sf-megaphone-1-o","e16e"],["sf-megaphone-2","e16f"],["sf-megaphone-2-o","e170"],["sf-menu","e171"],["sf-menu-o","e172"],["sf-mic","e173"],["sf-mic-o","e174"],["sf-milk","e175"],["sf-milk-o","e176"],["sf-money-1","e177"],["sf-money-1-o","e178"],["sf-money-2","e179"],["sf-money-2-o","e17a"],["sf-money-3","e17b"],["sf-money-3-o","e17c"],["sf-monkey","e17d"],["sf-monkey-o","e17e"],["sf-moon-1","e17f"],["sf-moon-1-o","e180"],["sf-moon-2","e181"],["sf-moon-2-o","e182"],["sf-more","e183"],["sf-more-o","e184"],["sf-mouse","e185"],["sf-mouse-1","e186"],["sf-mouse-1-o","e187"],["sf-mouse-o","e188"],["sf-mushroom","e189"],["sf-mushroom-o","e18a"],["sf-mustache","e18b"],["sf-mustache-o","e18c"],["sf-mute","e18d"],["sf-mute-o","e18e"],["sf-navigation","e18f"],["sf-navigation-o","e190"],["sf-new-label","e191"],["sf-new-label-o","e192"],["sf-nuke","e193"],["sf-nuke-o","e194"],["sf-onigiri","e195"],["sf-onigiri-o","e196"],["sf-onion","e197"],["sf-onion-o","e198"],["sf-options","e199"],["sf-options-o","e19a"],["sf-orange","e19b"],["sf-orange-o","e19c"],["sf-owl","e19d"],["sf-owl-o","e19e"],["sf-pacman","e19f"],["sf-pacman-o","e1a0"],["sf-palette","e1a1"],["sf-palette-o","e1a2"],["sf-pan","e1a3"],["sf-pan-o","e1a4"],["sf-panda","e1a5"],["sf-panda-o","e1a6"],["sf-paper-plane","e1a7"],["sf-paper-plane-o","e1a8"],["sf-paperclip","e1a9"],["sf-paperclip-o","e1aa"],["sf-parrot","e1ab"],["sf-parrot-o","e1ac"],["sf-peace","e1ad"],["sf-peace-o","e1ae"],["sf-pear","e1af"],["sf-pear-o","e1b0"],["sf-pen-and-pencil","e1b1"],["sf-pen-and-pencil-o","e1b2"],["sf-pencil","e1b3"],["sf-pencil-and-ruler","e1b4"],["sf-pencil-and-ruler-o","e1b5"],["sf-pencil-cup","e1b6"],["sf-pencil-cup-o","e1b7"],["sf-pencil-o","e1b8"],["sf-pencils","e1b9"],["sf-pencils-o","e1ba"],["sf-pens","e1bb"],["sf-pens-o","e1bc"],["sf-phone","e1bd"],["sf-phone-o","e1be"],["sf-pickup-truck","e1bf"],["sf-picture","e1c0"],["sf-picture-o","e1c1"],["sf-pie","e1c2"],["sf-pie-chart","e1c3"],["sf-pie-chart-o","e1c4"],["sf-pie-o","e1c5"],["sf-pig","e1c6"],["sf-pig-o","e1c7"],["sf-pineapple","e1c8"],["sf-pineapple-o","e1c9"],["sf-pinterest","e1ca"],["sf-pipe","e1cb"],["sf-pipe-o","e1cc"],["sf-pistol","e1cd"],["sf-pistol-o","e1ce"],["sf-playstation","e1cf"],["sf-plug","e1d0"],["sf-plug-o","e1d1"],["sf-plus","e1d2"],["sf-plus-2","e1d3"],["sf-plus-2-o","e1d4"],["sf-plus-o","e1d5"],["sf-plus-round","e1d6"],["sf-plus-round-o","e1d7"],["sf-poet","e1d8"],["sf-poet-o","e1d9"],["sf-police","e1da"],["sf-power","e1db"],["sf-power-o","e1dc"],["sf-prawn","e1dd"],["sf-prawn-o","e1de"],["sf-punisher","e1df"],["sf-punisher-o","e1e0"],["sf-push-pin","e1e1"],["sf-push-pin-o","e1e2"],["sf-puzzle","e1e3"],["sf-puzzle-o","e1e4"],["sf-pyramids","e1e5"],["sf-pyramids-o","e1e6"],["sf-question-mark","e1e7"],["sf-rainbow","e1e8"],["sf-rainbow-o","e1e9"],["sf-raspberry","e1ea"],["sf-raspberry-o","e1eb"],["sf-rat","e1ec"],["sf-rat-o","e1ed"],["sf-reblog","e1ee"],["sf-reblog-o","e1ef"],["sf-receive","e1f0"],["sf-receive-o","e1f1"],["sf-recycle","e1f2"],["sf-recycle-o","e1f3"],["sf-refresh","e1f4"],["sf-refresh-o","e1f5"],["sf-ribbon","e1f6"],["sf-ribbon-o","e1f7"],["sf-rocket","e1f8"],["sf-rocket-o","e1f9"],["sf-rss","e1fa"],["sf-rulers","e1fb"],["sf-rulers-o","e1fc"],["sf-sale","e1fd"],["sf-sale-o","e1fe"],["sf-sand-clock","e1ff"],["sf-sand-clock-o","e200"],["sf-saturn","e201"],["sf-save","e202"],["sf-save-o","e203"],["sf-savings","e204"],["sf-savings-o","e205"],["sf-scale","e206"],["sf-scale-o","e207"],["sf-scooter","e208"],["sf-scooter-o","e209"],["sf-screen","e20a"],["sf-screen-o","e20b"],["sf-search","e20c"],["sf-search-o","e20d"],["sf-seashell","e20e"],["sf-seashell-o","e20f"],["sf-send","e210"],["sf-send-o","e211"],["sf-share","e212"],["sf-share-o","e213"],["sf-sheep","e214"],["sf-sheep-o","e215"],["sf-shell","e216"],["sf-shell-o","e217"],["sf-sheriff","e218"],["sf-sheriff-o","e219"],["sf-ship","e21a"],["sf-ship-o","e21b"],["sf-shirt","e21c"],["sf-shirt-o","e21d"],["sf-shopping-cart","e21e"],["sf-shopping-cart-o","e21f"],["sf-shovel","e220"],["sf-shovel-o","e221"],["sf-skull-1","e222"],["sf-skull-1-o","e223"],["sf-skull-2","e224"],["sf-skull-2-o","e225"],["sf-skype","e226"],["sf-smiley","e227"],["sf-smiley-o","e228"],["sf-soccer","e229"],["sf-soccer-o","e22a"],["sf-socket","e22b"],["sf-socket-o","e22c"],["sf-sound","e22d"],["sf-sound-o","e22e"],["sf-spider","e22f"],["sf-spider-o","e230"],["sf-spiderman","e231"],["sf-spiderman-o","e232"],["sf-stamp","e233"],["sf-stamp-o","e234"],["sf-star","e235"],["sf-star-o","e236"],["sf-starfish","e237"],["sf-starfish-o","e238"],["sf-stars","e239"],["sf-stars-o","e23a"],["sf-strawberry","e23b"],["sf-strawberry-o","e23c"],["sf-submarine","e23d"],["sf-sun-1","e23e"],["sf-sun-1-o","e23f"],["sf-swimming","e240"],["sf-switch","e241"],["sf-switch-o","e242"],["sf-sword","e243"],["sf-sword-o","e244"],["sf-swords","e245"],["sf-swords-o","e246"],["sf-table-tennis","e247"],["sf-table-tennis-o","e248"],["sf-tag","e249"],["sf-tag-o","e24a"],["sf-tags","e24b"],["sf-tags-o","e24c"],["sf-target","e24d"],["sf-target-o","e24e"],["sf-taxi","e24f"],["sf-tennis-ball","e250"],["sf-tennis-ball-o","e251"],["sf-thor","e252"],["sf-thor-o","e253"],["sf-tiger","e254"],["sf-tiger-o","e255"],["sf-toast","e256"],["sf-toast-o","e257"],["sf-toilet","e258"],["sf-toilet-o","e259"],["sf-toilet-paper","e25a"],["sf-toilet-paper-o","e25b"],["sf-tomato","e25c"],["sf-tomato-o","e25d"],["sf-tools","e25e"],["sf-tools-o","e25f"],["sf-tractor","e260"],["sf-tractor-o","e261"],["sf-traffic-light","e262"],["sf-traffic-light-o","e263"],["sf-train","e264"],["sf-trash","e265"],["sf-trash-o","e266"],["sf-trophy","e267"],["sf-trophy-o","e268"],["sf-tulip","e269"],["sf-tulip-o","e26a"],["sf-tumblr","e26b"],["sf-turtle","e26c"],["sf-turtle-o","e26d"],["sf-tv","e26e"],["sf-tv-o","e26f"],["sf-twitter","e270"],["sf-ufo","e271"],["sf-ufo-o","e272"],["sf-umbrella","e273"],["sf-umbrella-o","e274"],["sf-user","e275"],["sf-user-o","e276"],["sf-video","e277"],["sf-video-o","e278"],["sf-vimeo","e279"],["sf-volleyball","e27a"],["sf-volleyball-o","e27b"],["sf-warning","e27c"],["sf-warning-o","e27d"],["sf-washing-machine","e27e"],["sf-washing-machine-o","e27f"],["sf-watch","e280"],["sf-watch-o","e281"],["sf-water-bottle","e282"],["sf-water-bottle-o","e283"],["sf-watermelon","e284"],["sf-watermelon-o","e285"],["sf-webcam","e286"],["sf-webcam-o","e287"],["sf-whale","e288"],["sf-whale-o","e289"],["sf-wheat","e28a"],["sf-wheat-o","e28b"],["sf-wheelchair","e28c"],["sf-wheelchair-o","e28d"],["sf-wine","e28e"],["sf-wine-o","e28f"],["sf-wolverine","e290"],["sf-wolverine-o","e291"],["sf-wonder-woman","e292"],["sf-wonder-woman-o","e293"],["sf-wool","e294"],["sf-wool-o","e295"],["sf-wrench","e296"],["sf-wrench-1","e297"],["sf-wrench-1-o","e298"],["sf-wrench-o","e299"],["sf-write","e29a"],["sf-write-o","e29b"],["sf-xmen","e29c"],["sf-xmen-o","e29d"],["sf-yin-yang","e29e"],["sf-yin-yang-o","e29f"],["sf-youtube","e2a0"],["sf-quotation-mark","e2a1"],["sf-pisa-tower","e2a2"],["sf-monas","e2a3"],["sf-kremlin","e2a4"],["sf-great-wall","e2a5"],["sf-forbidden-city","e2a6"],["sf-big-ben","e2a7"],["sf-bnha-ua","e2a8"],["sf-merlion","e2a9"],["sf-pokeball","e2aa"],["sf-pikachu","e2ab"],["sf-starfleet-insignia","e2ac"],["sf-starfleet-insignia-o","e2ad"],["sf-superman-o","e2ae"],["sf-superman","e2af"],["sf-peach-o","e2b0"],["sf-peach","e2b1"],["sf-music-note-o","e2b2"],["sf-music-note","e2b3"],["sf-mu-greek","e2b4"],["sf-gaming-controller","e2b5"],["sf-gaming-controller-o","e2b7"],["sf-books","e2b6"],["sf-book-o","e2b8"],["sf-book","e2b9"],["sf-spades-o","e2ba"],["sf-spades","e2bb"],["sf-hearts-o","e2bc"],["sf-hearts","e2bd"],["sf-diamonds-o","e2be"],["sf-diamonds","e2bf"],["sf-clubs-o","e2c0"],["sf-clubs","e2c1"],["sf-deck","e2c2"],["sf-deck-o","e2c3"],["sf-avengers","e2c4"],["sf-avengers-o","e2c5"],["sf-dc-comics","e2c6"],["sf-justice-league","e2c7"],["sf-marvel","e2c8"],["sf-etsy","e2c9"],["sf-etsy-o","e2ca"],["sf-unicorn-o","e2cb"],["sf-unicorn","e2cc"],["sf-hourglass-o","e2cd"],["sf-hourglass","e2ce"],["sf-eye-of-horus","e2cf"],["sf-hummingbird-o","e2d0"],["sf-hummingbird","e2d1"],["sf-orca","e2d2"],["sf-baelish","e2d3"],["sf-black-panther","e2d4"],["sf-arryn","e2d5"],["sf-baratheon","e2d6"],["sf-greyjoy","e2d7"],["sf-frey","e2d8"],["sf-lannister","e2d9"],["sf-martell","e2da"],["sf-mormont","e2db"],["sf-stark","e2dc"],["sf-targaryen","e2dd"],["sf-tyrell","e2de"],["sf-tully","e2df"],["sf-battery-empty","e2e0"],["sf-battery-full","e2e1"],["sf-battery-half","e2e2"],["sf-battery-low","e2e3"],["sf-discord","e2e4"],["sf-emu","e2e5"],["sf-first-order","e2e6"],["sf-filter-o","e2e7"],["sf-filter","e2e8"],["sf-galactic-empire","e2e9"],["sf-galactic-republic","e2ea"],["sf-harry-potter-1","e2eb"],["sf-harry-potter-2","e2ec"],["sf-harry-potter-3","e2ed"],["sf-jedi-order","e2ee"],["sf-penguin","e2ef"],["sf-penguin-o","e2f0"],["sf-pixiv","e2f1"],["sf-rebel-alliance","e2f2"],["sf-chicken","e2f3"],["sf-chicken-o","e2f4"],["sf-dinosaur","e2f5"],["sf-dinosaur-o","e2f6"],["sf-fantastic-four","e2f7"],["sf-ghost","e2f8"],["sf-ghost-o","e2f9"],["sf-ghostbusters","e2fa"],["sf-goodreads","e2fb"],["sf-jurassic-park","e2fc"],["sf-peacock","e2fd"],["sf-peacock-o","e2fe"],["sf-voltron","e2ff"],["sf-weibo","e300"],["sf-flame","e301"],["sf-flame-o","e302"],["sf-legend-of-zelda","e303"],["sf-rabbit","e304"],["sf-rabbit-o","e305"],["sf-snake","e306"],["sf-snake-o","e307"],["sf-supernatural","e308"],["sf-tinder","e309"],["sf-top-hat-o","e30a"],["sf-top-hat","e30b"],["sf-wattpad","e30c"],["sf-ao3","e30d"],["sf-badger-o","e30f"],["sf-badger","e30e"],["sf-bolt-o","e311"],["sf-bolt","e310"],["sf-brain-o","e313"],["sf-brain","e312"],["sf-deer-o","e315"],["sf-deer","e314"],["sf-deviantart","e316"],["sf-duck-o","e318"],["sf-duck","e317"],["sf-eyeglasses","e319"],["sf-fanfiction","e31a"],["sf-fried-egg-o","e31c"],["sf-fried-egg","e31b"],["sf-human-heart-o","e31e"],["sf-human-heart","e31d"],["sf-intestine-o","e320"],["sf-intestine","e31f"],["sf-liver-o","e322"],["sf-liver","e321"],["sf-lungs-o","e324"],["sf-lungs","e323"],["sf-noodles-o","e326"],["sf-noodles","e325"],["sf-pizza-o","e328"],["sf-pizza-slice-o","e32a"],["sf-pizza-slice","e329"],["sf-pizza","e327"],["sf-rose-o","e32c"],["sf-rose","e32b"],["sf-scarlet-eye","e32d"],["sf-square-o","e32e"],["sf-square","e339"],["sf-stomach-o","e330"],["sf-stomach","e32f"],["sf-tardis","e331"],["sf-tea-o","e335"],["sf-tea","e332"],["sf-tokyo-ghoul","e334"],["sf-twitch","e333"],["sf-wave","e336"],["sf-wolf-o","e337"],["sf-wolf","e338"]];
+
+const names = `acorn acorn-o aero-cursor aero-cursor-o airplane airplane-o alien alien-o ambulance anchor anchor-o angelic-rune angle angle-o ant ant-o apple apple-logo apple-o apps apps-o arrow-down arrow-left arrow-right arrow-up atom-1 atom-1-o atom-2 atom-2-o avocado avocado-o badminton badminton-o balloons balloons-o banana banana-o band-aid band-aid-o baseball baseball-o basket basket-o basketball basketball-o bat bat-o bathtub bathtub-o batman batman-o beach-ball beach-ball-o beaker beaker-o bear bear-o beating-heart beating-heart-o bee bee-o beef beef-o beehive beehive-o beer beer-o bell bell-o bike bike-o black-widow black-widow-o blimp blimp-o blueberry blueberry-o boat boat-o bomb-1 bomb-1-o bookmark bookmark-o bow-and-arrow bow-and-arrow-o bowling bowling-o bread bread-o broccoli broccoli-o broken-heart broken-heart-o brush brush-o building building-o bus cactus cactus-o cake cake-o calculator calculator-o calendar calendar-o call call-o camera camera-o candy-cane candy-cane-o cannabis cannabis-o cappuccino cappuccino-o captain-america captain-america-o car carrot carrot-o cat cat-o certificate certificate-o chair-1 chair-1-o chat chat-bubbles chat-bubbles-o chat-o check check-2 check-2-o check-o cheers cheers-o cheese cheese-o cherry cherry-o chevron-down chevron-left chevron-right chevron-up chicken-leg chicken-leg-o chocolate chocolate-o chronometer chronometer-o cigarette cigarette-o circle circle-o clock-1 clock-1-o clock-2 clock-2-o clock-3 clock-3-o cloud cloud-o clover clover-o coconut coconut-o code code-o coffee-1 coffee-1-o coffee-2 coffee-2-o cog cog-o compass compass-o concrete-mixer confetti confetti-2 confetti-2-o confetti-o constellation constellation-o cookies cookies-o corn corn-o cow cow-o crab crab-o creative-commons creative-commons-o croissant croissant-o cross cross-2 cross-2-o cross-o cross-round cross-round-o crown crown-o cupcake cupcake-o cursor cursor-o cutlery cutlery-o deadpool deadpool-o diamond diamond-o diary diary-o dog dog-o dolphin dolphin-o donut donut-o dragonfly dragonfly-o dropbox earth earth-o easter-egg easter-egg-o edit edit-o eiffel-tower eiffel-tower-o enter enter-o envelope-1 envelope-1-o envelope-2 envelope-2-o envelope-3 envelope-3-o exclamation-mark exit exit-o eye eye-o facebook factory factory-o feather feather-o film film-o fish-1 fish-1-o fish-bones fish-bones-o flash flash-o flower-1 flower-1-o font football football-o forbidden forbidden-o fox fox-o fries fries-o frog frog-o gameboy gameboy-o gift gift-o globe-1 globe-1-o google-plus graduation-cap graduation-cap-o grapes grapes-o graph-1 graph-1-o graph-2 graph-2-o graph-3 graph-3-o graph-4 graph-4-o group-1 group-1-o hairdryer hairdryer-o hamburger hamburger-o heart heart-2 heart-2-o heart-o helicopter helicopter-o helm helm-o home home-o hook hook-o hot-air-balloon hot-air-balloon-o hotdog hotdog-o ice-cream ice-cream-o ice-skating ice-skating-o instagram iron iron-man iron-man-o iron-o jackolantern jackolantern-o jellyfish jellyfish-o juice juice-o jupiter jupiter-o kite kite-o knife knife-o ladybug ladybug-o leaf-1 leaf-1-o leaf-2 leaf-2-o liberty liberty-o lightbulb lightbulb-o link-1 link-1-o link-2 link-2-o linkedin lion lion-o list list-o location location-o lock lock-o lollipop lollipop-o magic-wand magic-wand-o magnet magnet-o martini martini-o megaphone-1 megaphone-1-o megaphone-2 megaphone-2-o menu menu-o mic mic-o milk milk-o money-1 money-1-o money-2 money-2-o money-3 money-3-o monkey monkey-o moon-1 moon-1-o moon-2 moon-2-o more more-o mouse mouse-1 mouse-1-o mouse-o mushroom mushroom-o mustache mustache-o mute mute-o navigation navigation-o new-label new-label-o nuke nuke-o onigiri onigiri-o onion onion-o options options-o orange orange-o owl owl-o pacman pacman-o palette palette-o pan pan-o panda panda-o paper-plane paper-plane-o paperclip paperclip-o parrot parrot-o peace peace-o pear pear-o pen-and-pencil pen-and-pencil-o pencil pencil-and-ruler pencil-and-ruler-o pencil-cup pencil-cup-o pencil-o pencils pencils-o pens pens-o phone phone-o pickup-truck picture picture-o pie pie-chart pie-chart-o pie-o pig pig-o pineapple pineapple-o pinterest pipe pipe-o pistol pistol-o playstation plug plug-o plus plus-2 plus-2-o plus-o plus-round plus-round-o poet poet-o police power power-o prawn prawn-o punisher punisher-o push-pin push-pin-o puzzle puzzle-o pyramids pyramids-o question-mark rainbow rainbow-o raspberry raspberry-o rat rat-o reblog reblog-o receive receive-o recycle recycle-o refresh refresh-o ribbon ribbon-o rocket rocket-o rss rulers rulers-o sale sale-o sand-clock sand-clock-o saturn save save-o savings savings-o scale scale-o scooter scooter-o screen screen-o search search-o seashell seashell-o send send-o share share-o sheep sheep-o shell shell-o sheriff sheriff-o ship ship-o shirt shirt-o shopping-cart shopping-cart-o shovel shovel-o skull-1 skull-1-o skull-2 skull-2-o skype smiley smiley-o soccer soccer-o socket socket-o sound sound-o spider spider-o spiderman spiderman-o stamp stamp-o star star-o starfish starfish-o stars stars-o strawberry strawberry-o submarine sun-1 sun-1-o swimming switch switch-o sword sword-o swords swords-o table-tennis table-tennis-o tag tag-o tags tags-o target target-o taxi tennis-ball tennis-ball-o thor thor-o tiger tiger-o toast toast-o toilet toilet-o toilet-paper toilet-paper-o tomato tomato-o tools tools-o tractor tractor-o traffic-light traffic-light-o train trash trash-o trophy trophy-o tulip tulip-o tumblr turtle turtle-o tv tv-o twitter ufo ufo-o umbrella umbrella-o user user-o video video-o vimeo volleyball volleyball-o warning warning-o washing-machine washing-machine-o watch watch-o water-bottle water-bottle-o watermelon watermelon-o webcam webcam-o whale whale-o wheat wheat-o wheelchair wheelchair-o wine wine-o wolverine wolverine-o wonder-woman wonder-woman-o wool wool-o wrench wrench-1 wrench-1-o wrench-o write write-o xmen xmen-o yin-yang yin-yang-o youtube quotation-mark pisa-tower monas kremlin great-wall forbidden-city big-ben bnha-ua merlion pokeball pikachu starfleet-insignia starfleet-insignia-o superman-o superman peach-o peach music-note-o music-note mu-greek gaming-controller books gaming-controller-o book-o book spades-o spades hearts-o hearts diamonds-o diamonds clubs-o clubs deck deck-o avengers avengers-o dc-comics justice-league marvel etsy etsy-o unicorn-o unicorn hourglass-o hourglass eye-of-horus hummingbird-o hummingbird orca baelish black-panther arryn baratheon greyjoy frey lannister martell mormont stark targaryen tyrell tully battery-empty battery-full battery-half battery-low discord emu first-order filter-o filter galactic-empire galactic-republic harry-potter-1 harry-potter-2 harry-potter-3 jedi-order penguin penguin-o pixiv rebel-alliance chicken chicken-o dinosaur dinosaur-o fantastic-four ghost ghost-o ghostbusters goodreads jurassic-park peacock peacock-o voltron weibo flame flame-o legend-of-zelda rabbit rabbit-o snake snake-o supernatural tinder top-hat-o top-hat wattpad ao3 badger badger-o bolt bolt-o brain brain-o deer deer-o deviantart duck duck-o eyeglasses fanfiction fried-egg fried-egg-o human-heart human-heart-o intestine intestine-o liver liver-o lungs lungs-o noodles noodles-o pizza pizza-o pizza-slice pizza-slice-o rose rose-o scarlet-eye square-o stomach stomach-o tardis tea twitch tokyo-ghoul tea-o wave wolf-o wolf square`;
+
+const icons=names.trim().split(/\s+/).map((name,i)=>[
+  'sf-'+name,
+  (0xe000+i).toString(16)
+]);
+
 const $=id=>document.getElementById(id);
 let filter='all',timer;
 let favorites=new Set();
-try{favorites=new Set(JSON.parse(localStorage.getItem('glowcode-saturn-favorites')||'[]'));}catch{}
-const labels={all:'all icons',outline:'outline icons',solid:'regular icons',favorites:'favorites'};
+
+try{
+  favorites=new Set(JSON.parse(localStorage.getItem('glowcode-saturn-favorites')||'[]'));
+}catch{}
+
+const labels={
+  all:'all icons',
+  outline:'outline icons',
+  solid:'regular icons',
+  favorites:'favorites'
+};
+
 const outline=i=>i[0].endsWith('-o');
+
 function render(){
-  const q=$('search').value.toLowerCase().trim().replace(/^sf-/,'').split(/\s+/).filter(Boolean);
-  const items=icons.filter(i=>(filter==='all'||filter==='outline'&&outline(i)||filter==='solid'&&!outline(i)||filter==='favorites'&&favorites.has(i[0]))&&q.every(word=>i[0].includes(word)||i[1].includes(word)));
-  if($('sort').value!=='source')items.sort((a,b)=>a[0].localeCompare(b[0])*($('sort').value==='za'?-1:1));
+
+  const q=$('search').value.toLowerCase().trim().replace(/^sf-/,'');
+
+  const items=icons.filter(i=>
+    (filter==='all'||
+     filter==='outline'&&outline(i)||
+     filter==='solid'&&!outline(i)||
+     filter==='favorites'&&favorites.has(i[0]))
+    &&
+    (i[0].includes(q)||i[1].includes(q.replace(/^\\/,'')))
+  );
+
+  if($('sort').value!=='source'){
+    items.sort((a,b)=>
+      a[0].localeCompare(b[0])*($('sort').value==='za'?-1:1)
+    );
+  }
+
   $('heading').textContent=labels[filter]+'.';
-  $('results').textContent=items.length+' '+(items.length===1?'icon':'icons');
+  $('results').textContent=items.length+' icons';
   $('count-all').textContent=icons.length;
   $('count-outline').textContent=icons.filter(outline).length;
   $('count-solid').textContent=icons.filter(i=>!outline(i)).length;
-  $('count-favorites').textContent=icons.filter(i=>favorites.has(i[0])).length;
-  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===filter)));
-  const list=document.createDocumentFragment();
+  $('count-favorites').textContent=favorites.size;
+
+  document.querySelectorAll('nav button').forEach(b=>{
+    b.setAttribute('aria-pressed',String(b.dataset.filter===filter));
+  });
+
+  $('grid').innerHTML='';
+
   for(const [name,code] of items){
-    const card=document.createElement('div');card.className='card';
-    const button=document.createElement('button');button.className='icon-button';button.type='button';button.title='copy '+name;button.setAttribute('aria-label','copy '+name);
-    const glyph=document.createElement('span');glyph.className='glyph';glyph.textContent=String.fromCodePoint(parseInt(code,16));glyph.setAttribute('aria-hidden','true');
-    const caption=document.createElement('span');caption.className='name';caption.textContent=name;
-    button.append(glyph,caption);button.onclick=()=>copy(name,code,card);
-    const heart=document.createElement('button');heart.className='favorite';heart.type='button';heart.textContent=favorites.has(name)?'♥':'♡';heart.setAttribute('aria-label','favorite '+name);heart.setAttribute('aria-pressed',String(favorites.has(name)));
-    heart.onclick=()=>{favorites.has(name)?favorites.delete(name):favorites.add(name);try{localStorage.setItem('glowcode-saturn-favorites',JSON.stringify([...favorites]));}catch{}if(filter==='favorites')render();else{heart.textContent=favorites.has(name)?'♥':'♡';heart.setAttribute('aria-pressed',String(favorites.has(name)));$('count-favorites').textContent=icons.filter(i=>favorites.has(i[0])).length;}};
-    card.append(button,heart);list.append(card);
+
+    const card=document.createElement('div');
+    card.className='card';
+
+    const button=document.createElement('button');
+    button.className='icon-button';
+    button.title='copy '+name;
+
+    const glyph=document.createElement('span');
+    glyph.className='glyph';
+    glyph.textContent=String.fromCodePoint(parseInt(code,16));
+
+    const caption=document.createElement('span');
+    caption.className='name';
+    caption.textContent=name;
+
+    button.append(glyph,caption);
+
+    button.onclick=()=>{
+      const mode=$('format').value;
+
+      const value=
+        mode==='html'?'<i class="sf '+name+'"></i>':
+        mode==='css'?'content: "\\'+code+'";':
+        mode==='raw'?'\\'+code:
+        name;
+
+      copy(value,card);
+    };
+
+    const raw=document.createElement('button');
+    raw.className='code-button';
+    raw.textContent='\\'+code;
+    raw.title='copy icon code';
+    raw.onclick=()=>copy(raw.textContent,card);
+
+    const heart=document.createElement('button');
+    heart.className='favorite';
+    heart.textContent=favorites.has(name)?'♥':'♡';
+    heart.setAttribute('aria-pressed',String(favorites.has(name)));
+    heart.title='favorite';
+
+    heart.onclick=()=>{
+
+      favorites.has(name)?favorites.delete(name):favorites.add(name);
+
+      try{
+        localStorage.setItem('glowcode-saturn-favorites',JSON.stringify([...favorites]));
+      }catch{}
+
+      heart.textContent=favorites.has(name)?'♥':'♡';
+      heart.setAttribute('aria-pressed',String(favorites.has(name)));
+      $('count-favorites').textContent=favorites.size;
+
+      if(filter==='favorites')render();
+    };
+
+    card.append(button,raw,heart);
+    $('grid').append(card);
   }
-  if(!items.length){const empty=document.createElement('div');empty.className='empty';empty.textContent=filter==='favorites'&&!q.length?'save the icons you love with the little heart.':'no matching icons.';list.append(empty);}
-  $('grid').replaceChildren(list);
+
+  if(!items.length){
+    const empty=document.createElement('div');
+    empty.className='empty';
+    empty.textContent='no matching icons.';
+    $('grid').append(empty);
+  }
 }
-function toast(message){$('toast').textContent=message;$('toast').classList.add('show');clearTimeout(timer);timer=setTimeout(()=>$('toast').classList.remove('show'),2100);}
-async function copy(name,code,card){
-  const value=$('format').value==='html'?'<i class="sf '+name+'"></i>':$('format').value==='css'?'content: "\\'+code+'";':name;
-  let ok=false;
-  try{await navigator.clipboard.writeText(value);ok=true;}catch{const t=document.createElement('textarea');t.value=value;t.style.cssText='position:fixed;left:-9999px';document.body.append(t);t.select();try{ok=document.execCommand('copy');}catch{}t.remove();}
-  if(ok){card.classList.add('copied');setTimeout(()=>card.classList.remove('copied'),700);toast('copied '+value);}
-  else window.prompt('copy this icon code:',value);
+
+async function copy(value,card){
+
+  let copied=false;
+
+  try{
+    await navigator.clipboard.writeText(value);
+    copied=true;
+  }catch{
+
+    const field=document.createElement('textarea');
+    field.value=value;
+    field.style.position='fixed';
+    field.style.left='-9999px';
+
+    document.body.append(field);
+    field.select();
+
+    try{copied=document.execCommand('copy')}catch{}
+
+    field.remove();
+  }
+
+  if(!copied){
+    window.prompt('copy icon code:',value);
+    return;
+  }
+
+  card.classList.add('copied');
+
+  setTimeout(()=>{
+    card.classList.remove('copied');
+  },700);
+
+  toast('copied '+value);
 }
-document.querySelector('nav').onclick=e=>{const b=e.target.closest('button[data-filter]');if(b){filter=b.dataset.filter;render();}};
-$('search').oninput=render;$('sort').onchange=render;
-$('size').oninput=e=>document.documentElement.style.setProperty('--size',e.target.value+'px');
-$('colour').oninput=e=>document.documentElement.style.setProperty('--icon',e.target.value);
-function fontReady(){document.body.classList.add('font-ready');$('font-status').hidden=true;}
+
+function toast(message){
+  $('toast').textContent=message;
+  $('toast').classList.add('show');
+  clearTimeout(timer);
+  timer=setTimeout(()=>$('toast').classList.remove('show'),2100);
+}
+
+document.querySelector('nav').onclick=e=>{
+  const button=e.target.closest('button[data-filter]');
+  if(button){
+    filter=button.dataset.filter;
+    render();
+  }
+};
+
+$('search').oninput=render;
+$('sort').onchange=render;
+
+$('size').oninput=e=>{
+  document.documentElement.style.setProperty('--size',e.target.value+'px');
+};
+
+$('colour').oninput=e=>{
+  document.documentElement.style.setProperty('--icon',e.target.value);
+};
+
+function fontReady(){
+  document.body.classList.add('font-ready');
+  $('font-status').hidden=true;
+}
+
 function fontUnavailable(){
-  const n=$('font-status');n.replaceChildren(document.createTextNode('the font could not load. icon names and copying still work. '));
-  const link=document.createElement('a');link.href='https://files.jcink.net/uploads/cake/fonts/saturnicons.woff';link.target='_blank';link.rel='noopener';link.textContent='download the original font';
-  const label=document.createElement('label');label.textContent='load font file';
-  const input=document.createElement('input');input.type='file';input.accept='.woff,.woff2,.ttf,.otf';label.append(input);
-  input.onchange=async()=>{try{const file=input.files[0];if(!file)return;const face=new FontFace('SaturnGalleryLocal',await file.arrayBuffer());await face.load();document.fonts.add(face);const style=document.createElement('style');style.textContent='.glyph{font-family:SaturnGalleryLocal!important}';document.head.append(style);fontReady();}catch{toast('could not load that font file');}};
-  n.append(link,document.createTextNode(' · '),label);n.hidden=false;
+
+  $('font-status').innerHTML=
+  'the font could not load. <a href="https://files.jcink.net/uploads/cake/fonts/saturnicons.woff" target="_blank" rel="noopener">download font</a> · <label>load font file<input type="file" id="font-file" accept=".woff,.woff2,.ttf,.otf"></label>';
+
+  $('font-file').onchange=async e=>{
+    try{
+      const file=e.target.files[0];
+      if(!file)return;
+
+      const font=new FontFace('SaturnLocal',await file.arrayBuffer());
+      await font.load();
+      document.fonts.add(font);
+
+      const style=document.createElement('style');
+      style.textContent='.glyph{font-family:SaturnLocal!important}';
+      document.head.append(style);
+
+      fontReady();
+    }catch{
+      toast('could not load font');
+    }
+  };
 }
+
 render();
-document.fonts.load('34px SaturnGallery',String.fromCodePoint(parseInt(icons[0][1],16))).then(faces=>faces.length&&faces.some(x=>x.status==='loaded')?fontReady():fontUnavailable()).catch(fontUnavailable);
+
+document.fonts.load('34px saturnicons','\ue000')
+.then(fonts=>{
+  if(fonts.some(font=>font.status==='loaded'))fontReady();
+  else fontUnavailable();
+})
+.catch(fontUnavailable);
+
 </script>
+
 </body>
 </html>
