@@ -1,102 +1,323 @@
-
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>glowcode.</title>
-  <link rel="icon" href="https://d.l3n.co/xTym2Uig.png">
+
+<link rel="icon" href="https://d.l3n.co/xTym2Uig.png">
+<link rel="stylesheet" href="threads.css">
+
 <style>
-@font-face{font-family:Parkinsans;src:url('https://files.jcink.net/uploads2/glowrp/Parkinsans_Regular.ttf');font-display:swap}
-:root{color-scheme:light;--ink:#463c43;--muted:#83747d;--line:#e4dbe0;--accent:#a86b81;--page:#f5f0f2;--paper:#fffafb}
-*{box-sizing:border-box}
-body{margin:0;background:var(--page);color:var(--ink);font:14px/1.6 Parkinsans,Arial,sans-serif}
-button,textarea{font:inherit}
-button{cursor:pointer}
-button:focus-visible,textarea:focus-visible{outline:2px solid #ab7188;outline-offset:3px}
-.shell{max-width:1220px;margin:auto;padding:45px 28px 55px}
-header{display:flex;align-items:end;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:32px;gap:12px}
-.brand{font:italic 48px/1 Georgia,serif;letter-spacing:-2.7px;margin:0;color:#68505f}
-.brand span{color:#c9899e}
-header p{margin:8px 0 0;color:var(--muted);font-size:13px}
-header a{color:var(--accent);font-size:12px;text-decoration:none}
-.layout{display:grid;grid-template-columns:190px minmax(0,1fr);gap:30px}
-nav h2{color:var(--muted);font-size:10px;font-weight:600;letter-spacing:1.9px;margin:4px 0 14px;text-transform:uppercase}
-nav a{display:flex;align-items:center;gap:10px;text-decoration:none;background:#eadfe5;color:#745668;padding:13px;border-radius:12px;font-size:13px}
-nav a span{font-size:17px}
-main{min-width:0}
-.heading{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:19px}
-.heading h1{font:normal 32px/1.15 Georgia,serif;letter-spacing:-.7px;margin:0}
-.heading p{color:var(--muted);font-size:12px;margin:6px 0 0}
-.segment{display:flex;gap:3px;padding:4px;border:1px solid var(--line);border-radius:11px;background:#eee7eb}
-.segment button{border:0;background:transparent;border-radius:8px;padding:8px 13px;color:var(--muted);white-space:nowrap;font-size:11px}
-.segment button[aria-pressed=true]{background:var(--paper);color:#785568;box-shadow:0 2px 6px #79566d13}
-.workspace{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}
-.panel{background:var(--paper);border:1px solid var(--line);border-radius:17px;overflow:hidden}
-.panel-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:16px 19px;border-bottom:1px solid var(--line)}
-.panel-heading h2{font-size:12px;font-weight:600;margin:0}
-.panel-heading small{color:var(--muted);font-size:10px}
-.stage{padding:21px;background:#fcf9fa;overflow:hidden}
-
-/* thread preview */
-.preview{
---a:#d98299;
---surface:#ede9eb;
---rail:10px;
---gif:250px;
---quote:50%;
-max-width:650px;
-margin:auto;
-padding:42px 28px 28px 40px;
-background:linear-gradient(#eddce1,#edb7c3,#eddce1) left/var(--rail) 100% no-repeat,var(--surface);
-color:#494449;
-border-radius:3px;
-box-shadow:0 5px 15px #59404d10;
-font:12px/2.2 Parkinsans,Arial,sans-serif;
-text-align:justify;
+:root{
+  color-scheme:light;
+  --ink:#463c43;
+  --muted:#83747d;
+  --line:#e4dbe0;
+  --accent:#a86b81;
+  --page:#f5f0f2;
+  --paper:#fffafb;
 }
-.preview.wide{--rail:36px;padding-left:61px}
-.gif-frame{position:relative;width:min(var(--gif),100%);margin-bottom:20px;isolation:isolate}
-.gif-frame:before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,#edb7c3,var(--a),#edb7c3);transform:rotate(8deg);border-radius:6px;z-index:-1}
-.gif-frame img{display:block;width:100%;height:auto;border-radius:6px}
-.gif-fallback{display:none;aspect-ratio:16/9;border-radius:6px;background:#d6c6d0;color:#745668;place-items:center;font-size:11px}
-.gif-frame.failed img{display:none}
-.gif-frame.failed .gif-fallback{display:grid}
-.preview-reply{border-left:1px solid #d5cbd0;padding-left:15px;position:relative}
-.preview-reply:before{content:'';position:absolute;top:0;left:-1px;width:2px;height:var(--quote);background:var(--a)}
-.preview-reply b{color:var(--a)}
-.preview-tags{position:relative;padding-left:16px;margin-top:15px;font-size:10px;color:#a66c81;font-style:italic;display:flex;flex-wrap:wrap;gap:2px 10px}
-.preview-tags:before{content:'⤷';position:absolute;left:0}
-.preview-tags span:before{content:'#';margin-right:3px}
 
-/* posting code */
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  background:var(--page);
+  color:var(--ink);
+  font:14px/1.6 parkinsans,Arial,sans-serif;
+}
+
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+
+button:focus-visible,
+textarea:focus-visible,
+input:focus-visible{
+  outline:2px solid #ab7188;
+  outline-offset:3px;
+}
+
+.shell{
+  max-width:1220px;
+  margin:auto;
+  padding:45px 28px 55px;
+}
+
+header{
+  display:flex;
+  align-items:end;
+  justify-content:space-between;
+  border-bottom:1px solid var(--line);
+  padding-bottom:22px;
+  margin-bottom:32px;
+  gap:12px;
+}
+
+.brand{
+  font:italic 48px/1 Georgia,serif;
+  letter-spacing:-2.7px;
+  margin:0;
+  color:#68505f;
+}
+
+.brand span{color:#c9899e}
+
+.layout{
+  display:grid;
+  grid-template-columns:190px minmax(0,1fr);
+  gap:30px;
+}
+
+nav h2{
+  color:var(--muted);
+  font-size:10px;
+  font-weight:600;
+  letter-spacing:1.9px;
+  margin:4px 0 14px;
+  text-transform:uppercase;
+}
+
+nav a{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  text-decoration:none;
+  color:#745668;
+  padding:13px;
+  border-radius:12px;
+  font-size:13px;
+  margin-bottom:5px;
+}
+
+nav a.active,
+nav a:hover{
+  background:#eadfe5;
+}
+
+nav a span{font-size:17px}
+
+main{min-width:0}
+
+.heading{
+  display:flex;
+  align-items:end;
+  justify-content:space-between;
+  gap:15px;
+  margin-bottom:19px;
+}
+
+.heading h1{
+  font:normal 32px/1.15 Georgia,serif;
+  letter-spacing:-.7px;
+  margin:0;
+}
+
+.segment{
+  display:flex;
+  gap:3px;
+  padding:4px;
+  border:1px solid var(--line);
+  border-radius:11px;
+  background:#eee7eb;
+}
+
+.segment button{
+  border:0;
+  background:transparent;
+  border-radius:8px;
+  padding:8px 13px;
+  color:var(--muted);
+  white-space:nowrap;
+  font-size:11px;
+}
+
+.segment button[aria-pressed=true]{
+  background:var(--paper);
+  color:#785568;
+  box-shadow:0 2px 6px #79566d13;
+}
+
+.workspace{
+  display:grid;
+  grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);
+  gap:18px;
+  align-items:start;
+}
+
+.panel{
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:17px;
+  overflow:hidden;
+}
+
+.panel-heading{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:16px 19px;
+  border-bottom:1px solid var(--line);
+}
+
+.panel-heading h2{
+  font-size:12px;
+  font-weight:600;
+  margin:0;
+}
+
+.panel-heading small{
+  color:var(--muted);
+  font-size:10px;
+}
+
+.stage{
+  padding:21px;
+  background:#fcf9fa;
+  overflow:hidden;
+}
+
+/* preview uses the real thread stylesheet */
+.stage glow-thread{
+  width:100%;
+  max-width:650px;
+  margin:auto;
+  padding:42px 28px 28px 40px;
+}
+
+.stage glow-thread[wide]{
+  --sidebar:36px;
+  padding-left:61px;
+}
+
+.stage glow-thread:after{
+  top:12px;
+  right:18px;
+  font-size:24px!important;
+}
+
+.stage glow-gif{
+  margin-bottom:20px;
+}
+
+.gif-fallback{
+  display:none;
+  aspect-ratio:16/9;
+  border-radius:6px;
+  background:#d6c6d0;
+  color:#745668;
+  place-items:center;
+  font-size:11px;
+  position:relative;
+}
+
+glow-gif.failed img{display:none}
+glow-gif.failed .gif-fallback{display:grid}
+
+/* code settings */
+.icon-setting{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:13px 15px;
+  border-bottom:1px solid var(--line);
+}
+
+.icon-setting label{
+  color:var(--muted);
+  font-size:11px;
+}
+
+.icon-setting input{
+  width:90px;
+  padding:7px 10px;
+  border:1px solid var(--line);
+  background:#f3eef1;
+  border-radius:7px;
+  color:#94657a;
+  font:12px Consolas,monospace;
+}
+
+.icon-setting a{
+  font-size:10px;
+  color:#94657a;
+  text-decoration:none;
+}
+
 .code-wrap{padding:15px}
-.code{display:block;width:100%;height:330px;resize:vertical;border:1px solid #ded5db;border-radius:10px;padding:14px;background:#f3eef1;color:#624e5d;font:11px/1.7 Consolas,monospace;white-space:pre;overflow:auto;tab-size:2}
-.copy{width:100%;margin-top:12px;border:0;border-radius:9px;padding:12px;background:#9e6d83;color:white;font-size:13px;font-weight:600}
+
+.code{
+  display:block;
+  width:100%;
+  height:330px;
+  resize:vertical;
+  border:1px solid #ded5db;
+  border-radius:10px;
+  padding:14px;
+  background:#f3eef1;
+  color:#624e5d;
+  font:11px/1.7 Consolas,monospace;
+  white-space:pre;
+  overflow:auto;
+  tab-size:2;
+}
+
+.copy{
+  width:100%;
+  margin-top:12px;
+  border:0;
+  border-radius:9px;
+  padding:12px;
+  background:#9e6d83;
+  color:white;
+  font-size:13px;
+  font-weight:600;
+}
+
 .copy:hover{background:#86566e}
-.hint{color:var(--muted);font-size:11px;line-height:1.6;margin:11px 1px 0}
-.help{padding:0 19px 18px;font-size:12px;line-height:1.7;color:var(--muted)}
-.help code{font:11px Consolas,monospace;color:#94657a;background:#f1e7ec;padding:2px 4px;border-radius:3px}
-footer{margin-top:30px;border-top:1px solid var(--line);padding:16px 0;color:var(--muted);font-size:11px;display:flex;justify-content:space-between;gap:12px}
-footer a{color:var(--accent);text-decoration:none}
+
+.hint{
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.6;
+  margin:11px 1px 0;
+}
+
+.help{
+  padding:0 19px 18px;
+  font-size:12px;
+  line-height:1.7;
+  color:var(--muted);
+}
+
+.help code{
+  font:11px Consolas,monospace;
+  color:#94657a;
+  background:#f1e7ec;
+  padding:2px 4px;
+  border-radius:3px;
+}
 
 @media(max-width:950px){
-.layout{grid-template-columns:1fr;gap:20px}
-nav{display:flex;align-items:center;gap:15px}
-nav h2{margin:0}
-nav a{padding:8px 12px}
-.workspace{grid-template-columns:1fr 1fr}
+  .layout{grid-template-columns:1fr;gap:20px}
+  nav{display:flex;align-items:center;gap:10px}
+  nav h2{margin:0}
+  nav a{padding:8px 12px}
+  .workspace{grid-template-columns:1fr 1fr}
 }
+
 @media(max-width:680px){
-.shell{padding:26px 15px}
-.brand{font-size:39px}
-.workspace{grid-template-columns:1fr}
-.heading{align-items:flex-start;flex-direction:column}
-.stage{padding:13px}
-.preview{padding:30px 21px 24px 29px}
-.preview.wide{padding-left:50px;--rail:29px}
-header a{display:none}
-.code{height:280px}
+  .shell{padding:26px 15px}
+  .brand{font-size:39px}
+  .workspace{grid-template-columns:1fr}
+  .heading{align-items:flex-start;flex-direction:column}
+  .stage{padding:13px}
+  .stage glow-thread{padding:38px 21px 24px 29px}
+  .stage glow-thread[wide]{padding-left:50px;--sidebar:29px}
+  .code{height:280px}
+  nav{flex-wrap:wrap}
 }
 </style>
 </head>
@@ -105,47 +326,58 @@ header a{display:none}
 <div class="shell">
 
 <header>
-<div>
-<h1 class="brand">glowcode<span>.</span></h1>
-</div>
+  <h1 class="brand">glowcode<span>.</span></h1>
 </header>
 
 <div class="layout">
 
 <nav aria-label="template categories">
-<h2>collection</h2>
-<a href="#threads"><span>⤷</span> thread templates</a>
+  <h2>collection</h2>
+
+  <a href="#threads" class="active">
+    <span>⤷</span> thread templates
+  </a>
+
+  <a href="saturnicons.html">
+    <span>✧</span> saturnicons
+  </a>
 </nav>
 
 <main id="threads">
 
 <div class="heading">
+
 <div>
-<h1>thread.</h1>
+  <h1>thread.</h1>
 </div>
+
 <div class="segment" aria-label="sidebar width">
-<button id="thin" aria-pressed="true" type="button">thin sidebar</button>
-<button id="wide" aria-pressed="false" type="button">wide sidebar</button>
+  <button id="thin" aria-pressed="true" type="button">thin sidebar</button>
+  <button id="wide" aria-pressed="false" type="button">wide sidebar</button>
 </div>
+
 </div>
 
 <div class="workspace">
 
 <section class="panel">
+
 <div class="panel-heading">
-<h2>preview</h2>
-<small id="variant">thin sidebar</small>
+  <h2>preview</h2>
+  <small id="variant">thin sidebar</small>
 </div>
 
 <div class="stage">
-<div class="preview" id="preview">
 
-<div class="gif-frame" id="frame">
-<img id="gifPreview" alt="reaction gif">
-<div class="gif-fallback">reaction gif</div>
-</div>
+<glow-thread id="preview">
 
-<div class="preview-reply">
+<glow-gif id="frame">
+  <img id="gifPreview" alt="reaction gif">
+  <div class="gif-fallback">reaction gif</div>
+</glow-gif>
+
+<glow-reply>
+
 a quiet laugh escapes him as he looks away , running a hand through his hair . of all the things he expects her to say , that certainly isn't one of them .
 
 <br><br>
@@ -155,32 +387,44 @@ a quiet laugh escapes him as he looks away , running a hand through his hair . o
 <br><br>
 
 his gaze finds hers again , the faintest trace of a smile still lingering on his lips .
-</div>
 
-<div class="preview-tags">
-<span>i'm screaming</span>
-<span>these two</span>
-</div>
+</glow-reply>
 
-</div>
+<glow-tags>
+  <t>i'm screaming</t>
+  <t>these two</t>
+</glow-tags>
+
+</glow-thread>
+
 </div>
 </section>
 
 <section class="panel">
 
 <div class="panel-heading">
-<h2>posting code</h2>
-<small>jcink · dohtml</small>
+  <h2>posting code</h2>
+  <small>jcink · dohtml</small>
+</div>
+
+<div class="icon-setting">
+  <label for="iconCode">corner icon</label>
+  <input id="iconCode" value="\e302" placeholder="no icon" spellcheck="false">
+  <a href="saturnicons.html" target="_blank" rel="noopener">browse icons ↗</a>
 </div>
 
 <div class="code-wrap">
+
 <textarea class="code" id="code" readonly aria-label="Jcink posting code" spellcheck="false"></textarea>
+
 <button class="copy" id="copy" type="button">copy code</button>
+
 <p class="hint" id="status" role="status">paste directly into your jcink reply.</p>
+
 </div>
 
 <div class="help">
-replace <code>GIF URL</code> and the reply text. each reaction goes inside its own <code>&lt;t&gt;…&lt;/t&gt;</code> tag. the hashtags and spacing are automatic.
+replace <code>GIF URL</code> and the reply text. each reaction goes inside its own <code>&lt;t&gt;…&lt;/t&gt;</code> tag. clear the corner icon field if you don't want an icon.
 </div>
 
 </section>
@@ -188,22 +432,42 @@ replace <code>GIF URL</code> and the reply text. each reaction goes inside its o
 </div>
 </main>
 </div>
-
 </div>
 
 <script>
 const $=id=>document.getElementById(id);
+
 const sample='https://64.media.tumblr.com/3e301bcd9905e0e498718b6f86352219/10a2c65739feff39-bc/s400x600/3da660afc6ec35580e6c19d831c736fb85fd4967.gif';
 
 let wide=false;
 
 function render(){
-  $('preview').classList.toggle('wide',wide);
+
+  $('preview').toggleAttribute('wide',wide);
+
   $('thin').setAttribute('aria-pressed',String(!wide));
   $('wide').setAttribute('aria-pressed',String(wide));
+
   $('variant').textContent=wide?'wide sidebar':'thin sidebar';
 
-  const opening=wide?'<glow-thread wide>':'<glow-thread>';
+  const raw=$('iconCode').value.trim().replace(/^\\/,'').toLowerCase();
+
+  const valid=/^[0-9a-f]{4}$/.test(raw)
+    && parseInt(raw,16)>=0xe000
+    && parseInt(raw,16)<=0xe339;
+
+  const icon=valid?"'\\"+raw+"'":'';
+
+  if(icon){
+    $('preview').style.setProperty('--icon',icon);
+  }else{
+    $('preview').style.removeProperty('--icon');
+  }
+
+  const opening='<glow-thread'+
+    (wide?' wide':'')+
+    (icon?' style="--icon:'+icon+';"':'')+
+    '>';
 
   $('code').value=[
     '[dohtml]<link href="https://dainaetos.github.io/glowcode/threads.css" rel="stylesheet">',
@@ -220,28 +484,57 @@ function render(){
   ].join('\n');
 
   $('copy').textContent='copy code';
-  $('status').textContent='paste directly into your jcink reply.';
+
+  $('status').textContent=
+    raw&&!valid
+      ?'enter a valid saturnicons code.'
+      :'paste directly into your jcink reply.';
 }
 
-$('gifPreview').addEventListener('error',()=>$('frame').classList.add('failed'));
-$('gifPreview').addEventListener('load',()=>$('frame').classList.remove('failed'));
+$('gifPreview').addEventListener('error',()=>{
+  $('frame').classList.add('failed');
+});
+
+$('gifPreview').addEventListener('load',()=>{
+  $('frame').classList.remove('failed');
+});
+
 $('gifPreview').src=sample;
 
-$('thin').onclick=()=>{wide=false;render()};
-$('wide').onclick=()=>{wide=true;render()};
+$('thin').onclick=()=>{
+  wide=false;
+  render();
+};
+
+$('wide').onclick=()=>{
+  wide=true;
+  render();
+};
+
+$('iconCode').oninput=render;
 
 $('copy').onclick=async()=>{
+
   let copied=false;
+
   try{
     await navigator.clipboard.writeText($('code').value);
     copied=true;
   }catch{
+
     $('code').focus();
     $('code').select();
-    try{copied=document.execCommand('copy')}catch{}
+
+    try{
+      copied=document.execCommand('copy');
+    }catch{}
   }
+
   $('copy').textContent=copied?'copied!':'code selected';
-  $('status').textContent=copied?'ready to paste into jcink.':'press Ctrl+C or Cmd+C to copy.';
+
+  $('status').textContent=copied
+    ?'ready to paste into jcink.'
+    :'press Ctrl+C or Cmd+C to copy.';
 };
 
 render();
