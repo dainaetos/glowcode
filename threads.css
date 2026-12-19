@@ -65,8 +65,8 @@ html[data-theme="dark"] glow-thread{
 glow-thread:after{
   content:var(--icon,none);
   position:absolute;
-  top:80px;
-  right:90px;
+  top:70px;
+  right:80px;
   font:28px/1 saturnicons!important;
 }
 
@@ -182,6 +182,11 @@ glow-tags:before{
   content:"⤷";
   position:absolute;
   left:0;
+}
+
+glow-tags t{
+  padding-right:4px;
+  padding-bottom:2px;
 }
 
 glow-tags t:before{
