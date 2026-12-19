@@ -123,6 +123,7 @@ glow-tags:before{
 }
 glow-tags t:before{
   content:"#";
+  margin-right:3px;
 }
 
 /* responsive sizing */
