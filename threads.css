@@ -157,8 +157,11 @@ glow-tags t:before{
   }
 
   glow-thread:after{
-    top:9px;
-    right:15px;
-    font-size:22px!important;
-  }
+  content:var(--icon,none);
+  position:absolute;
+  top:65px;
+  right:65px;
+  font:28px/1 saturnicons!important;
+  color:var(--accent);
+}
 }
