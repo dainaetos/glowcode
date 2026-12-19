@@ -16,6 +16,11 @@
 }
 
 @font-face{
+  font-family:spacemonobi;
+  src:url("https://files.jcink.net/uploads2/glowrp/SpaceMono_BoldItalic.ttf");
+}
+
+@font-face{
   font-family:saturnicons;
   src:url("https://files.jcink.net/uploads/cake/fonts/saturnicons.woff");
 }
@@ -139,7 +144,7 @@ glow-reply:before{
 /* bold */
 glow-reply b,
 glow-reply strong{
-  font-family:spacemonoi,monospace!important;
+  font-family:spacemonobi,monospace!important;
   font-size:inherit!important;
   font-weight:normal;
   letter-spacing:-0.5px;
@@ -192,11 +197,19 @@ glow-tags:before{
 glow-tags t{
   padding-right:4px;
   padding-bottom:2px;
+  font-family:parkinsans,sans-serif;
+  font-style:normal;
+  color:var(--text);
+  background:none;
+  -webkit-text-fill-color:currentColor;
 }
 
 glow-tags t:before{
   content:"#";
   margin-right:3px;
+  background-image:var(--gradient);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
 }
 
 /* responsive sizing */
