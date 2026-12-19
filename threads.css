@@ -1,0 +1,121 @@
+
+/* glowcode — thread templates */
+
+@font-face{
+  font-family:parkinsans;
+  src:url("https://files.jcink.net/uploads2/glowrp/Parkinsans_Regular.ttf");
+}
+@font-face{
+  font-family:parkinsansb;
+  src:url("https://files.jcink.net/uploads2/glowrp/Parkinsans_Bold.ttf");
+}
+
+/* settings */
+.arden-thread{
+  --accent:#d98299;
+  --background:#ede9eb;
+  --gif-width:250px;
+  --quote-height:50%;
+  width:650px!important;
+  max-width:100%!important;
+}
+.arden-thread .inn{
+  background:var(--background)!important;
+}
+
+/* typography */
+.arden-thread .post{
+  font-family:parkinsans,sans-serif!important;
+  font-size:12px!important;
+  font-weight:400!important;
+}
+.arden-thread .post b,
+.arden-thread .post strong{
+  font-family:parkinsansb,sans-serif!important;
+  font-size:inherit!important;
+  letter-spacing:normal!important;
+  font-weight:normal!important;
+}
+.arden-thread .post i,
+.arden-thread .post em{
+  font-family:parkinsans,sans-serif!important;
+  font-size:inherit!important;
+  letter-spacing:normal!important;
+}
+
+/* reaction gif */
+.ar-gif{
+  position:relative;
+  display:inline-block;
+  max-width:100%;
+  margin-bottom:20px;
+}
+.ar-gif img{
+  display:block;
+  width:var(--gif-width);
+  max-width:100%;
+  height:auto;
+  border-radius:6px;
+  position:relative;
+  z-index:1;
+}
+.ar-gif:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(135deg,#edb7c3,var(--accent),#edb7c3);
+  transform:rotate(8deg);
+  border-radius:6px;
+}
+
+/* blockquote */
+.ar-quote{
+  position:relative;
+  border-left:1px solid #d5cbd0;
+  padding-left:15px;
+}
+.ar-quote:before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:-1px;
+  width:2px;
+  height:var(--quote-height);
+  background:var(--accent);
+}
+
+/* reaction tags */
+.ar-tags{
+  display:grid;
+  grid-template-columns:16px 1fr;
+  margin-top:15px;
+  color:#a66c81;
+  font-size:11px;
+  font-style:italic;
+  line-height:1.6;
+}
+.ar-tags:before{
+  content:"⤷";
+}
+
+/* thin sidebar */
+.xfthread.arden-thread .inn{
+  padding-bottom:40px!important;
+}
+
+/* wide sidebar */
+.mfthread.arden-thread .mfgif{
+  width:100%!important;
+  height:auto!important;
+  display:block!important;
+  margin-top:-60px!important;
+  margin-bottom:8px!important;
+  padding:0!important;
+}
+.mfthread.arden-thread .ar-gif{
+  margin-bottom:0;
+}
+.mfthread.arden-thread .post{
+  margin-top:20px!important;
+  padding-top:0!important;
+}
