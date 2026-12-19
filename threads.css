@@ -11,6 +11,11 @@
 }
 
 @font-face{
+  font-family:spacemonoi;
+  src:url("https://files.jcink.net/uploads2/glowrp/SpaceMono_Italic.ttf");
+}
+
+@font-face{
   font-family:saturnicons;
   src:url("https://files.jcink.net/uploads/cake/fonts/saturnicons.woff");
 }
@@ -134,10 +139,10 @@ glow-reply:before{
 /* bold */
 glow-reply b,
 glow-reply strong{
-  font-family:parkinsansb,sans-serif!important;
+  font-family:spacemonoi,monospace!important;
   font-size:inherit!important;
   font-weight:normal;
-  letter-spacing:normal;
+  letter-spacing:-0.5px;
 }
 
 /* italic */
