@@ -113,7 +113,18 @@
   padding:0!important;
 }
 .mfthread.arden-thread .ar-gif{
+  width:var(--gif-width)!important;
+  height:auto!important;
+  max-width:100%!important;
   margin-bottom:0;
+}
+.mfthread.arden-thread .ar-gif img{
+  width:100%!important;
+  height:auto!important;
+  max-width:100%!important;
+  max-height:none!important;
+  aspect-ratio:auto!important;
+}
 }
 .mfthread.arden-thread .post{
   margin-top:20px!important;
