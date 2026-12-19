@@ -1,5 +1,5 @@
 
-/* glowcode — thread templates */
+/* glowcode — compact thread templates */
 
 @font-face{
   font-family:parkinsans;
@@ -10,56 +10,47 @@
   src:url("https://files.jcink.net/uploads2/glowrp/Parkinsans_Bold.ttf");
 }
 
-/* settings */
-.arden-thread{
+/* customizable settings */
+glow-thread{
   --accent:#d98299;
   --background:#ede9eb;
   --gif-width:250px;
   --quote-height:50%;
-  width:650px!important;
-  max-width:100%!important;
-}
-.arden-thread .inn{
-  background:var(--background)!important;
-}
+  --sidebar:10px;
 
-/* typography */
-.arden-thread .post{
-  font-family:parkinsans,sans-serif!important;
-  font-size:12px!important;
-  font-weight:400!important;
-}
-.arden-thread .post b,
-.arden-thread .post strong{
-  font-family:parkinsansb,sans-serif!important;
-  font-size:inherit!important;
-  letter-spacing:normal!important;
-  font-weight:normal!important;
-}
-.arden-thread .post i,
-.arden-thread .post em{
-  font-family:parkinsans,sans-serif!important;
-  font-size:inherit!important;
-  letter-spacing:normal!important;
-}
-
-/* reaction gif */
-.ar-gif{
-  position:relative;
-  display:inline-block;
-  max-width:100%;
-  margin-bottom:20px;
-}
-.ar-gif img{
   display:block;
+  position:relative;
+  box-sizing:border-box;
+  width:650px;
+  max-width:100%;
+  margin:25px auto;
+  padding:70px 65px 40px 80px;
+  background:
+    linear-gradient(#eddce1,#edb7c3,#eddce1)
+    left/var(--sidebar) 100% no-repeat,
+    var(--background);
+  color:#494449;
+  font:12px/2.2 parkinsans,sans-serif;
+  text-align:justify;
+  border-radius:3px;
+  box-shadow:0 4px 12px #00000008;
+}
+
+/* wide sidebar */
+glow-thread[wide]{
+  --sidebar:45px;
+  padding:65px 45px 40px 90px;
+}
+
+/* gif */
+glow-gif{
+  display:block;
+  position:relative;
   width:var(--gif-width);
   max-width:100%;
-  height:auto;
-  border-radius:6px;
-  position:relative;
-  z-index:1;
+  margin-bottom:25px;
 }
-.ar-gif:before{
+glow-gif:before{
   content:"";
   position:absolute;
   inset:0;
@@ -67,14 +58,23 @@
   transform:rotate(8deg);
   border-radius:6px;
 }
-
-/* blockquote */
-.ar-quote{
+glow-gif img{
+  display:block;
   position:relative;
-  border-left:1px solid #d5cbd0;
-  padding-left:15px;
+  width:100%!important;
+  height:auto!important;
+  border-radius:6px;
+  z-index:1;
 }
-.ar-quote:before{
+
+/* blockquoted reply */
+glow-reply{
+  display:block;
+  position:relative;
+  padding-left:15px;
+  border-left:1px solid #d5cbd0;
+}
+glow-reply:before{
   content:"";
   position:absolute;
   top:0;
@@ -84,49 +84,49 @@
   background:var(--accent);
 }
 
-/* reaction tags */
-.ar-tags{
-  display:grid;
-  grid-template-columns:16px 1fr;
+/* bold */
+glow-reply b,
+glow-reply strong{
+  font-family:parkinsansb,sans-serif!important;
+  font-size:inherit!important;
+  font-weight:normal;
+  letter-spacing:normal;
+  color:var(--accent);
+}
+
+/* italic */
+glow-reply i,
+glow-reply em{
+  font-family:parkinsans,sans-serif!important;
+  font-size:inherit!important;
+  letter-spacing:normal;
+  color:var(--accent);
+}
+
+/* reaction hashtags */
+glow-tags{
+  display:block;
+  position:relative;
+  padding-left:16px;
   margin-top:15px;
   color:#a66c81;
   font-size:11px;
   font-style:italic;
   line-height:1.6;
+  text-align:left;
 }
-.ar-tags:before{
+glow-tags:before{
   content:"⤷";
+  position:absolute;
+  left:0;
 }
 
-/* thin sidebar */
-.xfthread.arden-thread .inn{
-  padding-bottom:40px!important;
-}
-
-/* wide sidebar */
-.mfthread.arden-thread .mfgif{
-  width:100%!important;
-  height:auto!important;
-  display:block!important;
-  margin-top:-60px!important;
-  margin-bottom:8px!important;
-  padding:0!important;
-}
-.mfthread.arden-thread .ar-gif{
-  width:var(--gif-width)!important;
-  height:auto!important;
-  max-width:100%!important;
-  margin-bottom:0;
-}
-.mfthread.arden-thread .ar-gif img{
-  width:100%!important;
-  height:auto!important;
-  max-width:100%!important;
-  max-height:none!important;
-  aspect-ratio:auto!important;
-}
-}
-.mfthread.arden-thread .post{
-  margin-top:20px!important;
-  padding-top:0!important;
+/* responsive sizing */
+@media(max-width:600px){
+  glow-thread{
+    padding:35px 25px 30px 35px;
+  }
+  glow-thread[wide]{
+    padding-left:65px;
+  }
 }
