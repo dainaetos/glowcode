@@ -65,8 +65,8 @@ html[data-theme="dark"] glow-thread{
 glow-thread:after{
   content:var(--icon,none);
   position:absolute;
-  top:35px;
-  right:45px;
+  top:90px;
+  right:100px;
   font:28px/1 saturnicons!important;
 }
 
