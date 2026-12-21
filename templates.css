@@ -263,14 +263,27 @@ glow-comm glow-contact{
 
 glow-comm glow-contact:before{
   content:"\e1a8";
+  grid-area:1/1;
   display:grid;
   place-items:center;
+  position:relative;
+  z-index:1;
   width:60px;
   height:60px;
-  border-radius:16px;
-  background:var(--gradient);
-  color:#30272d;
+  border-radius:6px;
+  background:color-mix(in srgb,var(--background) 90%,var(--accent));
+  color:var(--accent);
   font:32px/1 saturnicons!important;
+}
+
+glow-comm glow-contact:after{
+  content:"";
+  grid-area:1/1;
+  width:100%;
+  aspect-ratio:1;
+  background:var(--gradient);
+  border-radius:6px;
+  transform:rotate(8deg);
 }
 
 glow-comm glow-contact span{
