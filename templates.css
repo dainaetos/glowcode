@@ -327,6 +327,7 @@ glow-comm glow-contact span:before{
   text-transform:uppercase;
   color:var(--text);
   -webkit-text-fill-color:var(--text);
+  transform:translateY(3px);
 }
 glow-comm glow-contact span,
 glow-comm glow-contact:after{
