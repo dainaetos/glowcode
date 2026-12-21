@@ -232,7 +232,7 @@ glow-comm{
   --leading:1.8;
   --gradient-angle:135deg;
   --corner-size:25px;
-  --corner-top:50px;
+  --corner-top:calc(var(--pad-top) + 17.5px);
   --corner-right:40px;
   --bubble-border:color-mix(in srgb,var(--accent2) 32%,transparent);
   --glass:linear-gradient(
@@ -383,10 +383,10 @@ glow-comm glow-messages:after{
   width:55px;
   height:31px;
   background-image:
-    radial-gradient(circle closest-side,var(--accent) 94%,transparent 100%),
-    radial-gradient(circle closest-side,var(--accent2) 94%,transparent 100%),
-    radial-gradient(circle closest-side,var(--accent3) 94%,transparent 100%),
-    var(--glass);
+   radial-gradient(circle closest-side,var(--accent2) 94%,transparent 100%),
+   radial-gradient(circle closest-side,var(--accent) 94%,transparent 100%),
+   radial-gradient(circle closest-side,var(--accent3) 94%,transparent 100%),
+   var(--glass);
   background-repeat:no-repeat;
   background-position:12px center,center center,right 12px center,center;
   background-size:7px 7px,7px 7px,7px 7px,100% 100%;
