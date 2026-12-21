@@ -233,20 +233,17 @@ glow-tags t:before{
 }
 
 /* ==================== comm templates ==================== */
+
 glow-comm{
   --accent:rgb(var(--mgrgb,217,130,153));
   --accent2:rgb(var(--mgrgb2,237,183,195));
   --accent3:rgb(var(--mgrgb3,237,220,225));
   --gradient:linear-gradient(135deg,var(--accent),var(--accent2),var(--accent3));
-
   --screen:var(--mfdarkergrey,#ede9eb);
   --text:rgba(var(--josiebodycol,54,54,54),.9);
-  --frame:#cfc9cd;
   --line:rgba(54,54,54,.12);
-  --bubble:color-mix(in srgb,var(--accent) 17%,var(--screen));
-  --bubble-border:color-mix(in srgb,var(--accent2) 32%,var(--screen));
-  --icon:"\e1a8";
-  --phone-icon:"\e1be";
+  --bubble:color-mix(in srgb,var(--accent) 12%,transparent);
+  --bubble-border:color-mix(in srgb,var(--accent) 25%,transparent);
   --comm-width:460px;
   --sidebar:10px;
 
@@ -256,8 +253,7 @@ glow-comm{
   width:var(--comm-width);
   max-width:100%;
   margin:25px auto;
-  padding:55px 30px 35px calc(var(--sidebar) + 30px);
-
+  padding:68px 30px 35px calc(var(--sidebar) + 30px);
   background:
     linear-gradient(
       180deg,
@@ -268,70 +264,71 @@ glow-comm{
     var(--screen);
   color:var(--text);
   border:0;
-  border-radius:3px;
+  border-radius:24px;
   box-shadow:0 6px 20px #00000012;
   font:12px/1.8 parkinsans,sans-serif;
   text-align:left;
 }
 
 html[data-theme="dark"] glow-comm{
-  --screen:var(--josiewhitebg,#2b2b2b);
+  --screen:#161616;
   --text:rgba(var(--josiebodycol,255,252,252),.9);
-  --frame:#171719;
   --line:rgba(255,255,255,.12);
 }
 
-/* wide sidebar */
 glow-comm[wide]{
   --sidebar:45px;
 }
 
-/* phone cutout */
-glow-comm:before{
-  content:"";
+/* power icon */
+glow-comm:after{
+  content:"\e1dc";
   position:absolute;
-  left:50%;
-  transform:translateX(-50%);
-  border-radius:20px;
-}
-glow-comm:before{
-  top:9px;
-  width:78px;
-  height:17px;
-  background:var(--frame);
+  top:25px;
+  right:30px;
+  font:25px/1 saturnicons!important;
+  color:var(--accent);
+  background-image:var(--gradient);
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
 }
 
 /* contact header */
 glow-comm glow-contact{
   display:grid;
-  grid-template-columns:44px minmax(0,1fr) auto;
+  grid-template-columns:60px minmax(0,1fr);
   align-items:center;
-  gap:12px;
+  gap:15px;
   padding:0 0 20px;
   border-bottom:1px solid var(--line);
   overflow-wrap:anywhere;
   font:16px/1.35 spacemonobi,monospace!important;
 }
+
 glow-comm glow-contact:before{
-  content:var(--icon);
+  content:"\e1a8";
   display:grid;
   place-items:center;
-  width:44px;
-  height:44px;
-  border-radius:13px;
+  width:60px;
+  height:60px;
+  border-radius:16px;
   background:var(--gradient);
   color:#30272d;
-  font:24px/1 saturnicons!important;
+  font:32px/1 saturnicons!important;
 }
-glow-comm glow-contact:after{
-  content:var(--phone-icon);
-  font:20px/1 saturnicons!important;
-}
+
 glow-comm glow-contact span{
   display:block;
-  padding:.15em 2px .15em 0;
   min-width:0;
+  padding:.15em 2px .15em 0;
+  color:var(--accent);
+  background-image:var(--gradient);
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
 }
+
 glow-comm glow-contact span:before{
   content:"texting";
   display:block;
@@ -343,16 +340,8 @@ glow-comm glow-contact span:before{
   color:var(--text);
   -webkit-text-fill-color:var(--text);
 }
-glow-comm glow-contact span,
-glow-comm glow-contact:after{
-  color:var(--accent);
-  background-image:var(--gradient);
-  -webkit-background-clip:text;
-  background-clip:text;
-  -webkit-text-fill-color:transparent;
-}
 
-/* stacked sender and recipient; old single-name headers still work */
+/* compatibility for existing two-name posts */
 glow-comm glow-contact[duo] span:before{
   display:none;
 }
@@ -371,51 +360,61 @@ glow-comm glow-contact[duo] small:before{
   color:var(--accent);
 }
 
-/* messages grow naturally with the reply */
+/* glass message bubbles */
 glow-comm glow-messages{
   display:flex;
   flex-direction:column;
   align-items:flex-end;
   gap:12px;
-  padding-top:28px;
-  min-height:180px;
-  box-sizing:border-box;
+  padding-top:24px;
 }
-glow-comm glow-messages > m{
+
+glow-comm glow-messages > m,
+glow-comm glow-messages:after{
   display:block;
   box-sizing:border-box;
+  border:1px solid var(--bubble-border);
+  border-radius:16px;
+  background-color:var(--bubble);
+  box-shadow:inset 0 1px 0 #ffffff12,0 4px 10px #0000000a;
+  -webkit-backdrop-filter:blur(12px);
+  backdrop-filter:blur(12px);
+}
+
+glow-comm glow-messages > m{
   width:fit-content;
   max-width:90%;
   padding:12px 18px;
-  border:1px solid var(--bubble-border);
-  border-radius:16px 16px 4px 16px;
-  background-color:var(--bubble);
+  background:linear-gradient(
+    135deg,
+    color-mix(in srgb,var(--accent) 18%,transparent),
+    color-mix(in srgb,var(--accent2) 5%,transparent)
+  );
   color:var(--text);
   text-align:left;
   font:12px/1.8 parkinsans,sans-serif!important;
   overflow-wrap:anywhere;
 }
+
 glow-comm glow-messages > m b,
 glow-comm glow-messages > m strong{
   font-family:spacemonobi,monospace!important;
   font-size:inherit!important;
   font-weight:normal;
 }
+
 glow-comm > br,
 glow-comm glow-messages > br,
-glow-comm glow-contact > br{display:none!important}
+glow-comm glow-contact > br{
+  display:none!important;
+}
 
-/* automatic pulsing typing bubble — no extra markup */
+/* automatic pulsing typing dots */
 glow-comm glow-messages:after{
   content:"";
-  display:block;
-  box-sizing:border-box;
   flex-shrink:0;
   width:55px;
   height:31px;
-  border:1px solid var(--bubble-border);
-  border-radius:14px 14px 4px 14px;
-  background-color:var(--bubble);
   background-image:
     radial-gradient(circle closest-side,var(--accent) 94%,transparent 100%),
     radial-gradient(circle closest-side,var(--accent2) 94%,transparent 100%),
@@ -425,6 +424,7 @@ glow-comm glow-messages:after{
   background-size:7px 7px,7px 7px,7px 7px;
   animation:glow-comm-pulse 1.65s ease-in-out infinite;
 }
+
 @keyframes glow-comm-pulse{
   0%,100%{background-size:5px 5px,5px 5px,5px 5px}
   18%{background-size:9px 9px,5px 5px,5px 5px}
@@ -432,10 +432,25 @@ glow-comm glow-messages:after{
   58%{background-size:5px 5px,5px 5px,9px 9px}
   78%{background-size:5px 5px,5px 5px,5px 5px}
 }
+
 @media(prefers-reduced-motion:reduce){
   glow-comm glow-messages:after{animation:none}
 }
+
 @media(max-width:420px){
-  glow-comm{padding-left:calc(var(--sidebar) + 14px);padding-right:14px}
-  glow-comm glow-contact{gap:9px;font-size:14px!important}
+  glow-comm{
+    padding-left:calc(var(--sidebar) + 14px);
+    padding-right:14px;
+  }
+  glow-comm:after{right:14px}
+  glow-comm glow-contact{
+    grid-template-columns:48px minmax(0,1fr);
+    gap:10px;
+    font-size:14px!important;
+  }
+  glow-comm glow-contact:before{
+    width:48px;
+    height:48px;
+    font-size:27px!important;
+  }
 }
