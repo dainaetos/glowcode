@@ -1,323 +1,70 @@
+
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>glowcode.</title>
-
 <link rel="icon" href="https://d.l3n.co/xTym2Uig.png">
-<link rel="stylesheet" href="threads.css">
+<link rel="stylesheet" href="https://dainaetos.github.io/glowcode/threads.css">
+<link rel="stylesheet" href="https://dainaetos.github.io/glowcode/comms.css">
 
 <style>
-:root{
-  color-scheme:light;
-  --ink:#463c43;
-  --muted:#83747d;
-  --line:#e4dbe0;
-  --accent:#a86b81;
-  --page:#f5f0f2;
-  --paper:#fffafb;
-}
-
+@font-face{font-family:Parkinsans;src:url('https://files.jcink.net/uploads2/glowrp/Parkinsans_Regular.ttf');font-display:swap}
+:root{color-scheme:light;--ink:#463c43;--muted:#83747d;--line:#e4dbe0;--accent:#a86b81;--page:#f5f0f2;--paper:#fffafb}
 *{box-sizing:border-box}
-
-body{
-  margin:0;
-  background:var(--page);
-  color:var(--ink);
-  font:14px/1.6 parkinsans,Arial,sans-serif;
-}
-
-button,input,textarea{font:inherit}
+body{margin:0;background:var(--page);color:var(--ink);font:14px/1.6 Parkinsans,Arial,sans-serif}
+button,textarea{font:inherit}
 button{cursor:pointer}
-
-button:focus-visible,
-textarea:focus-visible,
-input:focus-visible{
-  outline:2px solid #ab7188;
-  outline-offset:3px;
-}
-
-.shell{
-  max-width:1220px;
-  margin:auto;
-  padding:45px 28px 55px;
-}
-
-header{
-  display:flex;
-  align-items:end;
-  justify-content:space-between;
-  border-bottom:1px solid var(--line);
-  padding-bottom:22px;
-  margin-bottom:32px;
-  gap:12px;
-}
-
-.brand{
-  font:italic 48px/1 Georgia,serif;
-  letter-spacing:-2.7px;
-  margin:0;
-  color:#68505f;
-}
-
+button:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid #ab7188;outline-offset:3px}
+[hidden]{display:none!important}
+.shell{max-width:1320px;margin:auto;padding:45px 28px 55px}
+header{border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:32px}
+.brand{font:italic 48px/1 Georgia,serif;letter-spacing:-2.7px;margin:0;color:#68505f}
 .brand span{color:#c9899e}
-
-.layout{
-  display:grid;
-  grid-template-columns:190px minmax(0,1fr);
-  gap:30px;
-}
-
-nav h2{
-  color:var(--muted);
-  font-size:10px;
-  font-weight:600;
-  letter-spacing:1.9px;
-  margin:4px 0 14px;
-  text-transform:uppercase;
-}
-
-nav a{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  text-decoration:none;
-  color:#745668;
-  padding:13px;
-  border-radius:12px;
-  font-size:13px;
-  margin-bottom:5px;
-}
-
-nav a.active,
-nav a:hover{
-  background:#eadfe5;
-}
-
+.layout{display:grid;grid-template-columns:190px minmax(0,1fr);gap:30px}
+nav h2{color:var(--muted);font-size:10px;font-weight:600;letter-spacing:1.9px;margin:4px 0 14px;text-transform:uppercase}
+nav a{display:flex;align-items:center;gap:10px;text-decoration:none;color:#745668;padding:13px;border-radius:12px;font-size:13px;margin-bottom:6px}
+nav a:hover,nav a[aria-current="page"]{background:#eadfe5}
 nav a span{font-size:17px}
-
 main{min-width:0}
-
-.heading{
-  display:flex;
-  align-items:end;
-  justify-content:space-between;
-  gap:15px;
-  margin-bottom:19px;
-}
-
-.heading h1{
-  font:normal 32px/1.15 Georgia,serif;
-  letter-spacing:-.7px;
-  margin:0;
-}
-
-.segment{
-  display:flex;
-  gap:3px;
-  padding:4px;
-  border:1px solid var(--line);
-  border-radius:11px;
-  background:#eee7eb;
-}
-
-.segment button{
-  border:0;
-  background:transparent;
-  border-radius:8px;
-  padding:8px 13px;
-  color:var(--muted);
-  white-space:nowrap;
-  font-size:11px;
-}
-
-.segment button[aria-pressed=true]{
-  background:var(--paper);
-  color:#785568;
-  box-shadow:0 2px 6px #79566d13;
-}
-
-.workspace{
-  display:grid;
-  grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);
-  gap:18px;
-  align-items:start;
-}
-
-.panel{
-  background:var(--paper);
-  border:1px solid var(--line);
-  border-radius:17px;
-  overflow:hidden;
-}
-
-.panel-heading{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:8px;
-  padding:16px 19px;
-  border-bottom:1px solid var(--line);
-}
-
-.panel-heading h2{
-  font-size:12px;
-  font-weight:600;
-  margin:0;
-}
-
-.panel-heading small{
-  color:var(--muted);
-  font-size:10px;
-}
-
-.stage{
-  padding:21px;
-  background:#fcf9fa;
-  overflow:hidden;
-}
-
-/* preview uses the real thread stylesheet */
-.stage glow-thread{
-  width:100%;
-  max-width:650px;
-  margin:auto;
-  padding:42px 28px 28px 40px;
-}
-
-.stage glow-thread[wide]{
-  --sidebar:36px;
-  padding-left:61px;
-}
-
-.stage glow-thread:after{
-  top:40px;
-  right:28px;
-  font-size:24px!important;
-}
-
-.stage glow-gif{
-  margin-bottom:20px;
-}
-
-.gif-fallback{
-  display:none;
-  aspect-ratio:16/9;
-  border-radius:6px;
-  background:#d6c6d0;
-  color:#745668;
-  place-items:center;
-  font-size:11px;
-  position:relative;
-}
-
-glow-gif.failed img{display:none}
-glow-gif.failed .gif-fallback{display:grid}
-
-/* code settings */
-.icon-setting{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  padding:13px 15px;
-  border-bottom:1px solid var(--line);
-}
-
-.icon-setting label{
-  color:var(--muted);
-  font-size:11px;
-}
-
-.icon-setting input{
-  width:90px;
-  padding:7px 10px;
-  border:1px solid var(--line);
-  background:#f3eef1;
-  border-radius:7px;
-  color:#94657a;
-  font:12px Consolas,monospace;
-}
-
-.icon-setting a{
-  font-size:10px;
-  color:#94657a;
-  text-decoration:none;
-}
-
+.heading{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:19px}
+.heading h1{font:normal 32px/1.15 Georgia,serif;letter-spacing:-.7px;margin:0}
+.segment{display:flex;gap:3px;padding:4px;border:1px solid var(--line);border-radius:11px;background:#eee7eb}
+.segment button{border:0;background:transparent;border-radius:8px;padding:8px 13px;color:var(--muted);white-space:nowrap;font-size:11px}
+.segment button[aria-pressed=true]{background:var(--paper);color:#785568;box-shadow:0 2px 6px #79566d13}
+.workspace{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:17px;overflow:hidden}
+.panel-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:16px 19px;border-bottom:1px solid var(--line)}
+.panel-heading h2{font-size:12px;font-weight:600;margin:0}
+.panel-heading small{color:var(--muted);font-size:10px}
+.stage{padding:21px;background:#fcf9fa;overflow:hidden}
+.stage glow-thread,.stage glow-comm{margin:0 auto}
 .code-wrap{padding:15px}
-
-.code{
-  display:block;
-  width:100%;
-  height:330px;
-  resize:vertical;
-  border:1px solid #ded5db;
-  border-radius:10px;
-  padding:14px;
-  background:#f3eef1;
-  color:#624e5d;
-  font:11px/1.7 Consolas,monospace;
-  white-space:pre;
-  overflow:auto;
-  tab-size:2;
-}
-
-.copy{
-  width:100%;
-  margin-top:12px;
-  border:0;
-  border-radius:9px;
-  padding:12px;
-  background:#9e6d83;
-  color:white;
-  font-size:13px;
-  font-weight:600;
-}
-
+.code{display:block;width:100%;height:330px;resize:vertical;border:1px solid #ded5db;border-radius:10px;padding:14px;background:#f3eef1;color:#624e5d;font:11px/1.7 Consolas,monospace;white-space:pre;overflow:auto;tab-size:2}
+.copy{width:100%;margin-top:12px;border:0;border-radius:9px;padding:12px;background:#9e6d83;color:white;font-size:13px;font-weight:600}
 .copy:hover{background:#86566e}
+.hint{color:var(--muted);font-size:11px;line-height:1.6;margin:11px 1px 0}
+.help{padding:0 19px 18px;font-size:12px;line-height:1.7;color:var(--muted)}
+.help code{font:11px Consolas,monospace;color:#94657a;background:#f1e7ec;padding:2px 4px;border-radius:3px}
 
-.hint{
-  color:var(--muted);
-  font-size:11px;
-  line-height:1.6;
-  margin:11px 1px 0;
-}
-
-.help{
-  padding:0 19px 18px;
-  font-size:12px;
-  line-height:1.7;
-  color:var(--muted);
-}
-
-.help code{
-  font:11px Consolas,monospace;
-  color:#94657a;
-  background:#f1e7ec;
-  padding:2px 4px;
-  border-radius:3px;
-}
-
-@media(max-width:950px){
+@media(max-width:1050px){
   .layout{grid-template-columns:1fr;gap:20px}
-  nav{display:flex;align-items:center;gap:10px}
-  nav h2{margin:0}
+  nav{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+  nav h2,nav a{margin:0}
   nav a{padding:8px 12px}
-  .workspace{grid-template-columns:1fr 1fr}
+}
+
+@media(max-width:820px){
+  .workspace{grid-template-columns:1fr}
 }
 
 @media(max-width:680px){
   .shell{padding:26px 15px}
   .brand{font-size:39px}
-  .workspace{grid-template-columns:1fr}
   .heading{align-items:flex-start;flex-direction:column}
   .stage{padding:13px}
-  .stage glow-thread{padding:38px 21px 24px 29px}
-  .stage glow-thread[wide]{padding-left:50px;--sidebar:29px}
   .code{height:280px}
-  nav{flex-wrap:wrap}
 }
 </style>
 </head>
@@ -333,100 +80,43 @@ glow-gif.failed .gif-fallback{display:grid}
 
 <nav aria-label="template categories">
   <h2>collection</h2>
-
-  <a href="#threads" class="active">
-    <span>⤷</span> thread templates
-  </a>
-
-  <a href="saturnicons.html">
-    <span>✧</span> saturnicons
-  </a>
+  <a id="threadNav" href="#threads"><span>⤷</span> thread templates</a>
+  <a id="commNav" href="#comms"><span>⤷</span> comm templates</a>
 </nav>
 
-<main id="threads">
+<main>
 
 <div class="heading">
-
-<div>
-  <h1>thread.</h1>
-</div>
-
-<div class="segment" aria-label="sidebar width">
-  <button id="thin" aria-pressed="true" type="button">thin sidebar</button>
-  <button id="wide" aria-pressed="false" type="button">wide sidebar</button>
-</div>
-
+  <h1 id="pageTitle">thread.</h1>
+  <div class="segment" id="sidebarOptions" aria-label="sidebar width">
+    <button id="thin" aria-pressed="true" type="button">thin sidebar</button>
+    <button id="wide" aria-pressed="false" type="button">wide sidebar</button>
+  </div>
 </div>
 
 <div class="workspace">
 
 <section class="panel">
-
-<div class="panel-heading">
-  <h2>preview</h2>
-  <small id="variant">thin sidebar</small>
-</div>
-
-<div class="stage">
-
-<glow-thread id="preview">
-
-<glow-gif id="frame">
-  <img id="gifPreview" alt="reaction gif">
-  <div class="gif-fallback">reaction gif</div>
-</glow-gif>
-
-<glow-reply>
-
-a quiet laugh escapes him as he looks away , running a hand through his hair . of all the things he expects her to say , that certainly isn't one of them .
-
-<br><br>
-
-<b>❝ is that what you think this is about ? ❞</b>
-
-<br><br>
-
-his gaze finds hers again , the faintest trace of a smile still lingering on his lips .
-
-</glow-reply>
-
-<glow-tags>
-  <t>i'm screaming</t>
-  <t>these two</t>
-</glow-tags>
-
-</glow-thread>
-
-</div>
+  <div class="panel-heading">
+    <h2>preview</h2>
+    <small id="variant">thin sidebar</small>
+  </div>
+  <div class="stage" id="preview"></div>
 </section>
 
 <section class="panel">
+  <div class="panel-heading">
+    <h2>posting code</h2>
+    <small>jcink · dohtml</small>
+  </div>
 
-<div class="panel-heading">
-  <h2>posting code</h2>
-  <small>jcink · dohtml</small>
-</div>
+  <div class="code-wrap">
+    <textarea class="code" id="code" readonly aria-label="Jcink posting code" spellcheck="false"></textarea>
+    <button class="copy" id="copy" type="button">copy code</button>
+    <p class="hint" id="status" role="status">paste directly into your jcink reply.</p>
+  </div>
 
-<div class="icon-setting">
-  <label for="iconCode">corner icon</label>
-  <input id="iconCode" value="\e302" placeholder="no icon" spellcheck="false">
-  <a href="saturnicons.html" target="_blank" rel="noopener">browse icons ↗</a>
-</div>
-
-<div class="code-wrap">
-
-<textarea class="code" id="code" readonly aria-label="Jcink posting code" spellcheck="false"></textarea>
-
-<button class="copy" id="copy" type="button">copy code</button>
-
-<p class="hint" id="status" role="status">paste directly into your jcink reply.</p>
-
-</div>
-
-<div class="help">
-replace <code>GIF URL</code> and the reply text. each reaction goes inside its own <code>&lt;t&gt;…&lt;/t&gt;</code> tag. clear the corner icon field if you don't want an icon.
-</div>
-
+  <div class="help" id="help"></div>
 </section>
 
 </div>
@@ -436,105 +126,89 @@ replace <code>GIF URL</code> and the reply text. each reaction goes inside its o
 
 <script>
 const $=id=>document.getElementById(id);
-
+const base='https://dainaetos.github.io/glowcode/';
 const sample='https://64.media.tumblr.com/3e301bcd9905e0e498718b6f86352219/10a2c65739feff39-bc/s400x600/3da660afc6ec35580e6c19d831c736fb85fd4967.gif';
 
 let wide=false;
 
-function render(){
+function thread(preview){
+  const opening=String.raw`<glow-thread${wide?' wide':''} style="--icon:'\e1a8';">`;
 
-  $('preview').toggleAttribute('wide',wide);
+  const reply=preview
+    ? "a quiet laugh escapes him as he looks away , running a hand through his hair .<br><br><b>❝ is that what you think this is about ? ❞</b><br><br>his gaze finds hers again , the faintest trace of a smile still lingering on his lips ."
+    : "post goes here";
 
-  $('thin').setAttribute('aria-pressed',String(!wide));
-  $('wide').setAttribute('aria-pressed',String(wide));
-
-  $('variant').textContent=wide?'wide sidebar':'thin sidebar';
-
-  const raw=$('iconCode').value.trim().replace(/^\\/,'').toLowerCase();
-
-  const valid=/^[0-9a-f]{4}$/.test(raw)
-    && parseInt(raw,16)>=0xe000
-    && parseInt(raw,16)<=0xe339;
-
-  const icon=valid?"'\\"+raw+"'":'';
-
-  if(icon){
-    $('preview').style.setProperty('--icon',icon);
-  }else{
-    $('preview').style.removeProperty('--icon');
-  }
-
-  const opening='<glow-thread'+
-    (wide?' wide':'')+
-    (icon?' style="--icon:'+icon+';"':'')+
-    '>';
-
-  $('code').value=[
-    '[dohtml]<link href="https://dainaetos.github.io/glowcode/threads.css" rel="stylesheet">',
-    '',
+  return [
     opening,
-    '<glow-gif><img src="GIF URL"></glow-gif>',
+    '<glow-gif><img src="'+(preview?sample:'GIF URL')+'"></glow-gif>',
     '<glow-reply>',
     '',
-    'post goes here',
+    reply,
     '',
     '</glow-reply>',
-    '<glow-tags><t>reaction tag</t><t>reaction tag</t></glow-tags>',
-    '</glow-thread>[/dohtml]'
+    preview
+      ? '<glow-tags><t>i\'m screaming</t><t>these two</t></glow-tags>'
+      : '<glow-tags><t>reaction tag</t><t>reaction tag</t></glow-tags>',
+    '</glow-thread>'
   ].join('\n');
-
-  $('copy').textContent='copy code';
-
-  $('status').textContent=
-    raw&&!valid
-      ?'enter a valid saturnicons code.'
-      :'paste directly into your jcink reply.';
 }
 
-$('gifPreview').addEventListener('error',()=>{
-  $('frame').classList.add('failed');
-});
+function comm(preview){
+  return [
+    String.raw`<glow-comm style="--icon:'\e1a8';--phone-icon:'\e1be';">`,
+    '<glow-contact><span>'+(preview?'rosalie vespertine.':'contact name')+'</span></glow-contact>',
+    '<glow-messages>',
+    preview?'<m>are you deliberately ignoring me ?</m>':'<m>first message</m>',
+    preview?'<m>how very mature of you .</m>':'<m>second message</m>',
+    preview?"<m>i'll be at your door in ten minutes .</m>":'<m>third message</m>',
+    '</glow-messages>',
+    '</glow-comm>'
+  ].join('\n');
+}
 
-$('gifPreview').addEventListener('load',()=>{
-  $('frame').classList.remove('failed');
-});
+function render(){
+  const isComm=location.hash==='#comms';
 
-$('gifPreview').src=sample;
+  $('threadNav').setAttribute('aria-current',isComm?'false':'page');
+  $('commNav').setAttribute('aria-current',isComm?'page':'false');
+  $('pageTitle').textContent=isComm?'comm.':'thread.';
+  $('sidebarOptions').hidden=isComm;
+  $('thin').setAttribute('aria-pressed',String(!wide));
+  $('wide').setAttribute('aria-pressed',String(wide));
+  $('variant').textContent=isComm?'text messages':wide?'wide sidebar':'thin sidebar';
 
-$('thin').onclick=()=>{
-  wide=false;
-  render();
-};
+  const template=isComm?comm:thread;
+  const css=isComm?'comms.css':'threads.css';
 
-$('wide').onclick=()=>{
-  wide=true;
-  render();
-};
+  $('preview').innerHTML=template(true);
+  $('code').value='[dohtml]<link href="'+base+css+'" rel="stylesheet">\n\n'+template(false)+'[/dohtml]';
 
-$('iconCode').oninput=render;
+  $('help').innerHTML=isComm
+    ? 'replace the contact name and messages. each message goes inside its own <code>&lt;m&gt;…&lt;/m&gt;</code> tag. change the icon codes in <code>--icon</code> and <code>--phone-icon</code>. the typing dots are automatic.'
+    : 'replace <code>GIF URL</code> and the reply text. each reaction goes inside its own <code>&lt;t&gt;…&lt;/t&gt;</code> tag. the hashtags and spacing are automatic. change <code>--icon</code> to use a different corner icon.';
+
+  $('copy').textContent='copy code';
+  $('status').textContent='paste directly into your jcink reply.';
+}
+
+$('thin').onclick=()=>{wide=false;render()};
+$('wide').onclick=()=>{wide=true;render()};
+
+window.addEventListener('hashchange',render);
 
 $('copy').onclick=async()=>{
-
   let copied=false;
-
   try{
     await navigator.clipboard.writeText($('code').value);
     copied=true;
   }catch{
-
     $('code').focus();
     $('code').select();
-
-    try{
-      copied=document.execCommand('copy');
-    }catch{}
+    try{copied=document.execCommand('copy')}catch{}
   }
 
   $('copy').textContent=copied?'copied!':'code selected';
-
-  $('status').textContent=copied
-    ?'ready to paste into jcink.'
-    :'press Ctrl+C or Cmd+C to copy.';
+  $('status').textContent=copied?'ready to paste into jcink.':'press Ctrl+C or Cmd+C to copy.';
 };
 
 render();
