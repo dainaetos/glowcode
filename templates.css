@@ -262,7 +262,7 @@ glow-comm glow-contact{
 }
 
 glow-comm glow-contact:before{
-  content:"\e1a8";
+  content:"\e081";
   grid-area:1/1;
   display:grid;
   place-items:center;
@@ -283,7 +283,7 @@ glow-comm glow-contact:after{
   aspect-ratio:1;
   background:var(--gradient);
   border-radius:6px;
-  transform:rotate(8deg);
+  transform:rotate(12deg) scale(1.1);
 }
 
 glow-comm glow-contact span{
