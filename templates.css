@@ -1,0 +1,407 @@
+/* glowcode — shared template stylesheet */
+
+/* shared fonts */
+
+@font-face{
+  font-family:parkinsans;
+  src:url("https://files.jcink.net/uploads2/glowrp/Parkinsans_Regular.ttf");
+}
+
+@font-face{
+  font-family:parkinsansb;
+  src:url("https://files.jcink.net/uploads2/glowrp/Parkinsans_Bold.ttf");
+}
+
+@font-face{
+  font-family:spacemonoi;
+  src:url("https://files.jcink.net/uploads2/glowrp/SpaceMono_Italic.ttf");
+}
+
+@font-face{
+  font-family:spacemonobi;
+  src:url("https://files.jcink.net/uploads2/glowrp/SpaceMono_BoldItalic.ttf");
+}
+
+@font-face{
+  font-family:saturnicons;
+  src:url("https://files.jcink.net/uploads/cake/fonts/saturnicons.woff");
+}
+
+/* ==================== thread templates ==================== */
+
+/* container */
+glow-thread{
+  --accent:rgb(var(--mgrgb,217,130,153));
+  --accent2:rgb(var(--mgrgb2,237,183,195));
+  --accent3:rgb(var(--mgrgb3,237,220,225));
+  --gradient:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent3));
+
+  --background:var(--mfdarkergrey,#ede9eb);
+  --text:rgba(var(--josiebodycol,54,54,54),.9);
+  --border:var(--josieborder,#d5cbd0);
+
+  --gif-width:250px;
+  --quote-height:50%;
+  --sidebar:10px;
+
+  display:block;
+  position:relative;
+  box-sizing:border-box;
+  width:700px;
+  max-width:100%;
+  margin:25px auto;
+  padding:70px 65px 40px 80px;
+
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb,var(--accent) 45%,transparent),
+      color-mix(in srgb,var(--accent2) 45%,transparent),
+      color-mix(in srgb,var(--accent3) 45%,transparent)
+    ) left/var(--sidebar) 100% no-repeat,
+    var(--background);
+
+  color:var(--text);
+  font:12px/2.2 parkinsans,sans-serif;
+  text-align:justify;
+  border-radius:3px;
+  box-shadow:0 4px 12px #00000008;
+}
+
+/* dark mode */
+html[data-theme="dark"] glow-thread{
+  --background:var(--josiewhitebg,#2b2b2b);
+  --text:rgba(var(--josiebodycol,255,252,252),.9);
+  --border:var(--josieborder,#4d4c4c);
+}
+
+/* corner icon */
+glow-thread:after{
+  content:var(--icon,none);
+  position:absolute;
+  top:70px;
+  right:80px;
+  font:28px/1 saturnicons!important;
+}
+
+/* wide sidebar */
+glow-thread[wide]{
+  --sidebar:45px;
+  padding:65px 45px 40px 90px;
+}
+
+/* gif */
+glow-gif{
+  display:block;
+  position:relative;
+  width:var(--gif-width);
+  max-width:100%;
+  margin-bottom:25px;
+}
+
+glow-gif:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(
+    to bottom left,
+    var(--accent),
+    var(--accent2),
+    var(--accent3)
+  );
+  transform:rotate(8deg);
+  border-radius:6px;
+}
+
+glow-gif img{
+  display:block;
+  position:relative;
+  width:100%!important;
+  height:auto!important;
+  border-radius:6px;
+  z-index:1;
+}
+
+/* blockquoted reply */
+glow-reply{
+  display:block;
+  position:relative;
+  padding-left:15px;
+  border-left:1px solid var(--border);
+}
+
+glow-reply:before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:-1px;
+  width:2px;
+  height:var(--quote-height);
+  background:linear-gradient(
+    to bottom,
+    var(--accent),
+    var(--accent2),
+    var(--accent3)
+  );
+}
+
+/* bold */
+glow-reply b,
+glow-reply strong{
+  font-family:spacemonobi,monospace!important;
+  font-size:inherit!important;
+  font-weight:normal;
+  letter-spacing:-0.5px;
+}
+
+/* italic */
+glow-reply i,
+glow-reply em{
+  font-family:parkinsans,sans-serif!important;
+  font-size:inherit!important;
+  letter-spacing:normal;
+}
+
+/* gradient text */
+glow-reply b,
+glow-reply strong,
+glow-reply i,
+glow-reply em,
+glow-thread:after,
+glow-tags t,
+glow-tags:before{
+  color:var(--accent);
+  background-image:var(--gradient);
+  background-clip:text;
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  -webkit-box-decoration-break:clone;
+  box-decoration-break:clone;
+}
+
+/* reaction hashtags */
+glow-tags{
+  display:flex;
+  flex-wrap:wrap;
+  gap:2px 10px;
+  position:relative;
+  padding-left:16px;
+  margin-top:15px;
+  font-size:11px;
+  font-style:italic;
+  line-height:1.6;
+}
+
+glow-tags:before{
+  content:"⤷";
+  position:absolute;
+  left:0;
+}
+
+glow-tags t{
+  padding-right:4px;
+  padding-bottom:2px;
+  font-family:parkinsans,sans-serif;
+  font-style:normal;
+  color:var(--text);
+  background:none;
+  -webkit-text-fill-color:currentColor;
+}
+
+glow-tags t:before{
+  content:"#";
+  margin-right:3px;
+  background-image:var(--gradient);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+/* responsive sizing */
+@media(max-width:600px){
+  glow-thread{
+    padding:35px 25px 30px 35px;
+  }
+
+  glow-thread[wide]{
+    padding-left:65px;
+  }
+
+  glow-thread:after{
+    top:65px;
+    right:65px;
+  }
+}
+
+/* ==================== comm templates ==================== */
+glow-comm{
+  --accent:rgb(var(--mgrgb,217,130,153));
+  --accent2:rgb(var(--mgrgb2,237,183,195));
+  --accent3:rgb(var(--mgrgb3,237,220,225));
+  --gradient:linear-gradient(135deg,var(--accent),var(--accent2),var(--accent3));
+
+  --screen:var(--mfdarkergrey,#ede9eb);
+  --text:rgba(var(--josiebodycol,54,54,54),.9);
+  --frame:#cfc9cd;
+  --line:rgba(54,54,54,.12);
+  --bubble:color-mix(in srgb,var(--accent) 17%,var(--screen));
+  --bubble-border:color-mix(in srgb,var(--accent2) 32%,var(--screen));
+  --icon:"\e1a8";
+  --phone-icon:"\e1be";
+  --comm-width:460px;
+
+  display:block;
+  position:relative;
+  box-sizing:border-box;
+  width:var(--comm-width);
+  max-width:100%;
+  margin:25px auto;
+  padding:55px 30px 35px;
+  background:var(--screen);
+  color:var(--text);
+  border:7px solid var(--frame);
+  border-radius:35px;
+  box-shadow:0 6px 20px #00000012;
+  font:12px/1.8 parkinsans,sans-serif;
+  text-align:left;
+}
+
+html[data-theme="dark"] glow-comm{
+  --screen:var(--josiewhitebg,#2b2b2b);
+  --text:rgba(var(--josiebodycol,255,252,252),.9);
+  --frame:#171719;
+  --line:rgba(255,255,255,.12);
+}
+
+/* phone cutout */
+glow-comm:before{
+  content:"";
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
+  border-radius:20px;
+}
+glow-comm:before{
+  top:9px;
+  width:78px;
+  height:17px;
+  background:var(--frame);
+}
+
+/* contact header */
+glow-comm glow-contact{
+  display:grid;
+  grid-template-columns:44px minmax(0,1fr) auto;
+  align-items:center;
+  gap:12px;
+  padding:0 0 20px;
+  border-bottom:1px solid var(--line);
+  overflow-wrap:anywhere;
+  font:16px/1.35 spacemonobi,monospace!important;
+}
+glow-comm glow-contact:before{
+  content:var(--icon);
+  display:grid;
+  place-items:center;
+  width:44px;
+  height:44px;
+  border-radius:13px;
+  background:var(--gradient);
+  color:#30272d;
+  font:24px/1 saturnicons!important;
+}
+glow-comm glow-contact:after{
+  content:var(--phone-icon);
+  font:20px/1 saturnicons!important;
+}
+glow-comm glow-contact span{
+  display:block;
+  padding:.15em 2px .15em 0;
+  min-width:0;
+}
+glow-comm glow-contact span:before{
+  content:"texting";
+  display:block;
+  margin-bottom:3px;
+  font:9px/1.2 parkinsans,sans-serif;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  color:var(--text);
+  -webkit-text-fill-color:var(--text);
+}
+glow-comm glow-contact span,
+glow-comm glow-contact:after{
+  color:var(--accent);
+  background-image:var(--gradient);
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+/* messages grow naturally with the reply */
+glow-comm glow-messages{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+  gap:12px;
+  padding-top:28px;
+  min-height:180px;
+  box-sizing:border-box;
+}
+glow-comm glow-messages > m{
+  display:block;
+  box-sizing:border-box;
+  width:fit-content;
+  max-width:90%;
+  padding:12px 18px;
+  border:1px solid var(--bubble-border);
+  border-radius:16px 16px 4px 16px;
+  background-color:var(--bubble);
+  color:var(--text);
+  text-align:left;
+  font:12px/1.8 parkinsans,sans-serif!important;
+  overflow-wrap:anywhere;
+}
+glow-comm glow-messages > m b,
+glow-comm glow-messages > m strong{
+  font-family:spacemonobi,monospace!important;
+  font-size:inherit!important;
+  font-weight:normal;
+}
+glow-comm > br,
+glow-comm glow-messages > br,
+glow-comm glow-contact > br{display:none!important}
+
+/* automatic pulsing typing bubble — no extra markup */
+glow-comm glow-messages:after{
+  content:"";
+  display:block;
+  box-sizing:border-box;
+  flex-shrink:0;
+  width:55px;
+  height:31px;
+  border:1px solid var(--bubble-border);
+  border-radius:14px 14px 4px 14px;
+  background-color:var(--bubble);
+  background-image:
+    radial-gradient(circle closest-side,var(--accent) 94%,transparent 100%),
+    radial-gradient(circle closest-side,var(--accent2) 94%,transparent 100%),
+    radial-gradient(circle closest-side,var(--accent3) 94%,transparent 100%);
+  background-repeat:no-repeat;
+  background-position:12px center,center center,right 12px center;
+  background-size:7px 7px,7px 7px,7px 7px;
+  animation:glow-comm-pulse 1.65s ease-in-out infinite;
+}
+@keyframes glow-comm-pulse{
+  0%,100%{background-size:5px 5px,5px 5px,5px 5px}
+  18%{background-size:9px 9px,5px 5px,5px 5px}
+  38%{background-size:5px 5px,9px 9px,5px 5px}
+  58%{background-size:5px 5px,5px 5px,9px 9px}
+  78%{background-size:5px 5px,5px 5px,5px 5px}
+}
+@media(prefers-reduced-motion:reduce){
+  glow-comm glow-messages:after{animation:none}
+}
+@media(max-width:420px){
+  glow-comm{padding-left:14px;padding-right:14px}
+  glow-comm glow-contact{gap:9px;font-size:14px!important}
+}
