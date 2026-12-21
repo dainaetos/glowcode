@@ -283,7 +283,7 @@ glow-comm glow-contact:after{
   aspect-ratio:1;
   background:var(--gradient);
   border-radius:6px;
-  transform:rotate(12deg);
+  transform:rotate(17deg);
 }
 
 glow-comm glow-contact span{
