@@ -248,6 +248,7 @@ glow-comm{
   --icon:"\e1a8";
   --phone-icon:"\e1be";
   --comm-width:460px;
+  --sidebar:10px;
 
   display:block;
   position:relative;
@@ -255,11 +256,19 @@ glow-comm{
   width:var(--comm-width);
   max-width:100%;
   margin:25px auto;
-  padding:55px 30px 35px;
-  background:var(--screen);
+  padding:55px 30px 35px calc(var(--sidebar) + 30px);
+
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb,var(--accent) 45%,transparent),
+      color-mix(in srgb,var(--accent2) 45%,transparent),
+      color-mix(in srgb,var(--accent3) 45%,transparent)
+    ) left/var(--sidebar) 100% no-repeat,
+    var(--screen);
   color:var(--text);
-  border:7px solid var(--frame);
-  border-radius:35px;
+  border:0;
+  border-radius:3px;
   box-shadow:0 6px 20px #00000012;
   font:12px/1.8 parkinsans,sans-serif;
   text-align:left;
@@ -270,6 +279,11 @@ html[data-theme="dark"] glow-comm{
   --text:rgba(var(--josiebodycol,255,252,252),.9);
   --frame:#171719;
   --line:rgba(255,255,255,.12);
+}
+
+/* wide sidebar */
+glow-comm[wide]{
+  --sidebar:45px;
 }
 
 /* phone cutout */
@@ -322,12 +336,12 @@ glow-comm glow-contact span:before{
   content:"texting";
   display:block;
   margin-bottom:3px;
+  transform:translateY(3px);
   font:9px/1.2 parkinsans,sans-serif;
   letter-spacing:1.5px;
   text-transform:uppercase;
   color:var(--text);
   -webkit-text-fill-color:var(--text);
-  transform:translateY(3px);
 }
 glow-comm glow-contact span,
 glow-comm glow-contact:after{
@@ -336,6 +350,25 @@ glow-comm glow-contact:after{
   -webkit-background-clip:text;
   background-clip:text;
   -webkit-text-fill-color:transparent;
+}
+
+/* stacked sender and recipient; old single-name headers still work */
+glow-comm glow-contact[duo] span:before{
+  display:none;
+}
+
+glow-comm glow-contact[duo] small{
+  display:block;
+  margin-top:4px;
+  font:italic 12px/1.5 parkinsans,sans-serif;
+  color:var(--text);
+  -webkit-text-fill-color:currentColor;
+}
+
+glow-comm glow-contact[duo] small:before{
+  content:"⤷";
+  margin-right:6px;
+  color:var(--accent);
 }
 
 /* messages grow naturally with the reply */
@@ -403,6 +436,6 @@ glow-comm glow-messages:after{
   glow-comm glow-messages:after{animation:none}
 }
 @media(max-width:420px){
-  glow-comm{padding-left:14px;padding-right:14px}
+  glow-comm{padding-left:calc(var(--sidebar) + 14px);padding-right:14px}
   glow-comm glow-contact{gap:9px;font-size:14px!important}
 }
