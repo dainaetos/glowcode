@@ -232,6 +232,7 @@ glow-comm{
   --leading:1.8;
   --gradient-angle:135deg;
   --corner-size:25px;
+  --corner-top:50px;
   --bubble-border:color-mix(in srgb,var(--accent2) 32%,transparent);
   --glass:linear-gradient(
     145deg,
