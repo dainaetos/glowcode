@@ -226,9 +226,9 @@ glow-tags t:before{
 
 glow-comm{
   --template-width:460px;
-  --pad-top:32px;
+  --pad-top:45px;
   --pad-side:30px;
-  --pad-bottom:35px;
+  --pad-bottom:45px;
   --leading:1.8;
   --gradient-angle:135deg;
   --corner-size:25px;
