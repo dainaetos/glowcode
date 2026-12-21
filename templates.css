@@ -27,31 +27,27 @@
   src:url("https://files.jcink.net/uploads/cake/fonts/saturnicons.woff");
 }
 
-/* ==================== thread templates ==================== */
+/* ==================== shared base ==================== */
 
-/* container */
-glow-thread{
+:is(glow-thread,glow-comm){
   --accent:rgb(var(--mgrgb,217,130,153));
   --accent2:rgb(var(--mgrgb2,237,183,195));
   --accent3:rgb(var(--mgrgb3,237,220,225));
-  --gradient:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent3));
-
+  --gradient:linear-gradient(var(--gradient-angle,90deg),var(--accent),var(--accent2),var(--accent3));
   --background:var(--mfdarkergrey,#ede9eb);
   --text:rgba(var(--josiebodycol,54,54,54),.9);
   --border:var(--josieborder,#d5cbd0);
-
-  --gif-width:250px;
-  --quote-height:50%;
-  --sidebar:10px;
+  --line:rgba(54,54,54,.12);
+  --sidebar:45px;
+  --radius:12px;
 
   display:block;
   position:relative;
   box-sizing:border-box;
-  width:700px;
+  width:var(--template-width);
   max-width:100%;
   margin:25px auto;
-  padding:70px 65px 40px 80px;
-
+  padding:var(--pad-top) var(--pad-side) var(--pad-bottom) calc(var(--sidebar) + var(--pad-side));
   background:
     linear-gradient(
       180deg,
@@ -60,34 +56,45 @@ glow-thread{
       color-mix(in srgb,var(--accent3) 45%,transparent)
     ) left/var(--sidebar) 100% no-repeat,
     var(--background);
-
   color:var(--text);
-  font:12px/2.2 parkinsans,sans-serif;
-  text-align:justify;
-  border-radius:3px;
+  border:0;
+  border-radius:var(--radius);
   box-shadow:0 4px 12px #00000008;
+  font:12px/var(--leading,2.2) parkinsans,sans-serif;
 }
 
-/* dark mode */
-html[data-theme="dark"] glow-thread{
+html[data-theme="dark"] :is(glow-thread,glow-comm){
   --background:var(--josiewhitebg,#2b2b2b);
   --text:rgba(var(--josiebodycol,255,252,252),.9);
   --border:var(--josieborder,#4d4c4c);
+  --line:rgba(255,255,255,.12);
 }
 
-/* corner icon */
-glow-thread:after{
+/* shared corner icon */
+:is(glow-thread,glow-comm):after{
   content:var(--icon,none);
   position:absolute;
-  top:70px;
-  right:80px;
-  font:28px/1 saturnicons!important;
+  top:var(--corner-top,var(--pad-top));
+  right:var(--corner-right,var(--pad-side));
+  font:var(--corner-size,28px)/1 saturnicons!important;
+  color:var(--accent);
+  background-image:var(--gradient);
+  background-clip:text;
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
 }
 
-/* wide sidebar */
-glow-thread[wide]{
-  --sidebar:45px;
-  padding:65px 45px 40px 90px;
+/* ==================== thread templates ==================== */
+
+glow-thread{
+  --template-width:700px;
+  --pad-top:65px;
+  --pad-side:45px;
+  --pad-bottom:40px;
+  --corner-right:80px;
+  --gif-width:250px;
+  --quote-height:50%;
+  text-align:justify;
 }
 
 /* gif */
@@ -167,7 +174,6 @@ glow-reply b,
 glow-reply strong,
 glow-reply i,
 glow-reply em,
-glow-thread:after,
 glow-tags t,
 glow-tags:before{
   color:var(--accent);
@@ -216,82 +222,29 @@ glow-tags t:before{
   -webkit-text-fill-color:transparent;
 }
 
-/* responsive sizing */
-@media(max-width:600px){
-  glow-thread{
-    padding:35px 25px 30px 35px;
-  }
-
-  glow-thread[wide]{
-    padding-left:65px;
-  }
-
-  glow-thread:after{
-    top:65px;
-    right:65px;
-  }
-}
-
 /* ==================== comm templates ==================== */
 
 glow-comm{
-  --accent:rgb(var(--mgrgb,217,130,153));
-  --accent2:rgb(var(--mgrgb2,237,183,195));
-  --accent3:rgb(var(--mgrgb3,237,220,225));
-  --gradient:linear-gradient(135deg,var(--accent),var(--accent2),var(--accent3));
-  --screen:var(--mfdarkergrey,#ede9eb);
-  --text:rgba(var(--josiebodycol,54,54,54),.9);
-  --line:rgba(54,54,54,.12);
-  --bubble:color-mix(in srgb,var(--accent) 12%,transparent);
-  --bubble-border:color-mix(in srgb,var(--accent) 25%,transparent);
-  --comm-width:460px;
-  --sidebar:10px;
-
-  display:block;
-  position:relative;
-  box-sizing:border-box;
-  width:var(--comm-width);
-  max-width:100%;
-  margin:25px auto;
-  padding:68px 30px 35px calc(var(--sidebar) + 30px);
-  background:
-    linear-gradient(
-      180deg,
-      color-mix(in srgb,var(--accent) 45%,transparent),
-      color-mix(in srgb,var(--accent2) 45%,transparent),
-      color-mix(in srgb,var(--accent3) 45%,transparent)
-    ) left/var(--sidebar) 100% no-repeat,
-    var(--screen);
-  color:var(--text);
-  border:0;
-  border-radius:24px;
-  box-shadow:0 6px 20px #00000012;
-  font:12px/1.8 parkinsans,sans-serif;
+  --template-width:460px;
+  --pad-top:32px;
+  --pad-side:30px;
+  --pad-bottom:35px;
+  --leading:1.8;
+  --gradient-angle:135deg;
+  --corner-size:25px;
+  --bubble-border:color-mix(in srgb,var(--accent2) 32%,transparent);
+  --glass:linear-gradient(
+    145deg,
+    color-mix(in srgb,var(--accent3) 26%,transparent) 0%,
+    color-mix(in srgb,var(--accent) 16%,transparent) 36%,
+    color-mix(in srgb,var(--accent2) 6%,transparent) 100%
+  );
   text-align:left;
 }
 
-html[data-theme="dark"] glow-comm{
-  --screen:#161616;
-  --text:rgba(var(--josiebodycol,255,252,252),.9);
-  --line:rgba(255,255,255,.12);
-}
-
-glow-comm[wide]{
-  --sidebar:45px;
-}
-
-/* power icon */
+/* fixed power icon, independent of inline legacy icon variables */
 glow-comm:after{
   content:"\e1dc";
-  position:absolute;
-  top:25px;
-  right:30px;
-  font:25px/1 saturnicons!important;
-  color:var(--accent);
-  background-image:var(--gradient);
-  -webkit-background-clip:text;
-  background-clip:text;
-  -webkit-text-fill-color:transparent;
 }
 
 /* contact header */
@@ -300,7 +253,7 @@ glow-comm glow-contact{
   grid-template-columns:60px minmax(0,1fr);
   align-items:center;
   gap:15px;
-  padding:0 0 20px;
+  padding:0 38px 20px 0;
   border-bottom:1px solid var(--line);
   overflow-wrap:anywhere;
   font:16px/1.35 spacemonobi,monospace!important;
@@ -375,8 +328,11 @@ glow-comm glow-messages:after{
   box-sizing:border-box;
   border:1px solid var(--bubble-border);
   border-radius:16px;
-  background-color:var(--bubble);
-  box-shadow:inset 0 1px 0 #ffffff12,0 4px 10px #0000000a;
+  background-color:transparent;
+  box-shadow:
+    inset 0 1px 1px #ffffff38,
+    inset 0 -1px 1px #ffffff0f,
+    0 5px 12px #00000014;
   -webkit-backdrop-filter:blur(12px);
   backdrop-filter:blur(12px);
 }
@@ -385,11 +341,7 @@ glow-comm glow-messages > m{
   width:fit-content;
   max-width:90%;
   padding:12px 18px;
-  background:linear-gradient(
-    135deg,
-    color-mix(in srgb,var(--accent) 18%,transparent),
-    color-mix(in srgb,var(--accent2) 5%,transparent)
-  );
+  background-image:var(--glass);
   color:var(--text);
   text-align:left;
   font:12px/1.8 parkinsans,sans-serif!important;
@@ -418,31 +370,42 @@ glow-comm glow-messages:after{
   background-image:
     radial-gradient(circle closest-side,var(--accent) 94%,transparent 100%),
     radial-gradient(circle closest-side,var(--accent2) 94%,transparent 100%),
-    radial-gradient(circle closest-side,var(--accent3) 94%,transparent 100%);
+    radial-gradient(circle closest-side,var(--accent3) 94%,transparent 100%),
+    var(--glass);
   background-repeat:no-repeat;
-  background-position:12px center,center center,right 12px center;
-  background-size:7px 7px,7px 7px,7px 7px;
+  background-position:12px center,center center,right 12px center,center;
+  background-size:7px 7px,7px 7px,7px 7px,100% 100%;
   animation:glow-comm-pulse 1.65s ease-in-out infinite;
 }
 
 @keyframes glow-comm-pulse{
-  0%,100%{background-size:5px 5px,5px 5px,5px 5px}
-  18%{background-size:9px 9px,5px 5px,5px 5px}
-  38%{background-size:5px 5px,9px 9px,5px 5px}
-  58%{background-size:5px 5px,5px 5px,9px 9px}
-  78%{background-size:5px 5px,5px 5px,5px 5px}
+  0%,100%{background-size:5px 5px,5px 5px,5px 5px,100% 100%}
+  18%{background-size:9px 9px,5px 5px,5px 5px,100% 100%}
+  38%{background-size:5px 5px,9px 9px,5px 5px,100% 100%}
+  58%{background-size:5px 5px,5px 5px,9px 9px,100% 100%}
+  78%{background-size:5px 5px,5px 5px,5px 5px,100% 100%}
 }
 
 @media(prefers-reduced-motion:reduce){
   glow-comm glow-messages:after{animation:none}
 }
 
+/* ==================== responsive sizing ==================== */
+
+@media(max-width:600px){
+  glow-thread{
+    --pad-top:50px;
+    --pad-side:25px;
+    --pad-bottom:30px;
+    --corner-right:25px;
+    --corner-top:15px;
+  }
+}
+
 @media(max-width:420px){
   glow-comm{
-    padding-left:calc(var(--sidebar) + 14px);
-    padding-right:14px;
+    --pad-side:14px;
   }
-  glow-comm:after{right:14px}
   glow-comm glow-contact{
     grid-template-columns:48px minmax(0,1fr);
     gap:10px;
