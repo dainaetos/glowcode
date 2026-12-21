@@ -140,8 +140,8 @@ function thread(preview){
 
 function comm(preview){
   return [
-    String.raw`<glow-comm style="--icon:'\e1a8';--phone-icon:'\e1be';">`,
-    '<glow-contact><span>'+(preview?'rosalie vespertine.':'contact name')+'</span></glow-contact>',
+    String.raw`<glow-comm${wide?' wide':''} style="--icon:'\e1a8';--phone-icon:'\e1be';">`,
+    '<glow-contact duo><span>'+(preview?'soren fenric.':'your name')+'<small>'+(preview?'rosalie vespertine.':'their name')+'</small></span></glow-contact>',
     '<glow-messages>',
     preview?'<m>are you deliberately ignoring me ?</m>':'<m>first message</m>',
     preview?'<m>how very mature of you .</m>':'<m>second message</m>',
@@ -157,10 +157,10 @@ function render(){
   $('threadNav').setAttribute('aria-current',isComm?'false':'page');
   $('commNav').setAttribute('aria-current',isComm?'page':'false');
   $('pageTitle').textContent=isComm?'comm.':'thread.';
-  $('sidebarOptions').hidden=isComm;
+  $('sidebarOptions').hidden=false;
   $('thin').setAttribute('aria-pressed',String(!wide));
   $('wide').setAttribute('aria-pressed',String(wide));
-  $('variant').textContent=isComm?'text messages':wide?'wide sidebar':'thin sidebar';
+  $('variant').textContent=wide?'wide sidebar':'thin sidebar';
 
   const template=isComm?comm:thread;
   const css='templates.css';
@@ -169,7 +169,7 @@ function render(){
   $('code').value='[dohtml]<link href="'+base+css+'" rel="stylesheet">\n\n'+template(false)+'[/dohtml]';
 
   $('help').innerHTML=isComm
-    ? 'replace the contact name and messages. each message goes inside its own <code>&lt;m&gt;…&lt;/m&gt;</code> tag. change the icon codes in <code>--icon</code> and <code>--phone-icon</code>. the typing dots are automatic.'
+    ? 'replace your name, their name and the messages. each message goes inside its own <code>&lt;m&gt;…&lt;/m&gt;</code> tag. change the icon codes in <code>--icon</code> and <code>--phone-icon</code>. the typing dots are automatic.'
     : 'replace <code>GIF URL</code> and the reply text. each reaction goes inside its own <code>&lt;t&gt;…&lt;/t&gt;</code> tag. the hashtags and spacing are automatic. change <code>--icon</code> to use a different corner icon.';
 
   $('copy').textContent='copy code';
