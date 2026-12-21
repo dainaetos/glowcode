@@ -287,8 +287,8 @@ glow-comm glow-contact span{
 glow-comm glow-contact span:before{
   content:"texting";
   display:block;
-  margin-bottom:3px;
-  transform:translateY(3px);
+  margin-bottom:0;
+  padding-top:3px;
   font:9px/1.2 parkinsans,sans-serif;
   letter-spacing:1.5px;
   text-transform:uppercase;
